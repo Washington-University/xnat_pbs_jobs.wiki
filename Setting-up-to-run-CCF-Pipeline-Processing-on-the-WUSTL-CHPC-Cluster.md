@@ -1,6 +1,6 @@
 # Setting up to run CCF Pipeline Processing on the WUSTL CHPC Cluster
 
-## Get a CHPC account
+## 1. Get a CHPC account
 
 The [Connectome Coordination Facility (CCF)](https://www.humanconnectome.org/ccf) Pipeline Processing is currently run on the [Washington University in St. Louis (WUSTL)](https://www.wustl.edu) [Center for High Performance Computing (CHPC)](http://chpc2.wustl.edu) cluster.
 
@@ -15,15 +15,17 @@ For other related activities, your account should also be in the groups: `60023(
 
 Be sure to request that your account be in these groups when asking for the account to be created. You will probably have to get approval from Dan Marcus <dmarcus@wustl.edu> to be included in those groups.
 
-## Login to your CHPC account to verify access and change your password
+## 2. Login to your CHPC account to verify access and change your password
 
-If your desktop system is Linux system or a Mac OSX system, you should be able to start up a terminal window and issue the following commands to login to the CHPC. If your desktop system is a Windows system, you will need to use a terminal emulator/SSH client program like [MobaXterm](https://mobaxterm.mobatek.net), [PuTTY](http://www.putty.org), or [Xshell](https://www.netsarang.com/products/xsh_overview.html0. (If you already have an SSH client program you're happy using, feel free to keep using it.)
+If your desktop system is Linux system or a Mac OSX system, you should be able to start up a terminal window and issue the following commands to login to the CHPC. If your desktop system is a Windows system, you will need to use a terminal emulator/SSH client program like [MobaXterm](https://mobaxterm.mobatek.net), [PuTTY](http://www.putty.org), or [Xshell](https://www.netsarang.com/products/xsh_overview.html). (If you already have an SSH client program you're happy using, feel free to keep using it.)
 
 Once you are running your Terminal/SSH Client and your CHPC account has been created, you should be able to access your account using the following commands. For the examples in this documentation, we'll assume that your CHPC account is named `<youraccount>`. You will need to substitute your actual account name (e.g. `tbbrown`) for `<youraccount>` in the example below.
 
     $ ssh -Y <youraccount>@login.chpc.wustl.edu
 
-You may be told that the "The authenticity of host 'login.chpc.wustl.edu' can't be established. You can enter `yes` to confirm that you want to continue connecting.
+(Your SSH client may have some other mechanism for using SSH to connect to your account on the CHPC. But the "machine" you should connect to is `login.chpc.wustl.edu`.)
+
+You may be told that the `The authenticity of host 'login.chpc.wustl.edu' can't be established.` You can enter `yes` to confirm that you want to continue connecting.
 
 You should then be prompted for your password. Enter the password that was supplied to you when you were provided the information for your new account. 
 
