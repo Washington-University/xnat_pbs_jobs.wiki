@@ -15,13 +15,20 @@ For other related activities, your account should also be in the groups: `60023(
 
 Be sure to request that your account be in these groups when asking for the account to be created. You will probably have to get approval from Dan Marcus <dmarcus@wustl.edu> to be included in those groups.
 
-## Login to your CHPC account to verify access
+## Login to your CHPC account to verify access and change your password
 
 If your desktop system is Linux system or a Mac OSX system, you should be able to start up a terminal window and issue the following commands to login to the CHPC. If your desktop system is a Windows system, you will need to use a terminal emulator/SSH client program like [MobaXterm](https://mobaxterm.mobatek.net), [PuTTY](http://www.putty.org), or [Xshell](https://www.netsarang.com/products/xsh_overview.html0. (If you already have an SSH client program you're happy using, feel free to keep using it.)
 
-Once you are running your Terminal/SSH Client and your CHPC account has been created, you should be able to access your account using the following commands. For these examples, we'll assume that your CHPC account is named `<youraccount>`. You will need to substitute your actual account name (e.g. `tbbrown`) for `<youraccount>` in the examples below.
+Once you are running your Terminal/SSH Client and your CHPC account has been created, you should be able to access your account using the following commands. For the examples in this documentation, we'll assume that your CHPC account is named `<youraccount>`. You will need to substitute your actual account name (e.g. `tbbrown`) for `<youraccount>` in the example below.
 
     $ ssh -Y <youraccount>@login.chpc.wustl.edu
+
+You may be told that the "The authenticity of host 'login.chpc.wustl.edu' can't be established. You can enter `yes` to confirm that you want to continue connecting.
+
+You should then be prompted for your password. Enter the password that was supplied to you when you were provided the information for your new account. 
+
+Next follow the instructions provided at [How do I change my password?](http://mgt2.chpc.wustl.edu/wiki119/index.php/How_do_I_change_my_password%3F) to change your CHPC account password.
+
 
 ## Install this repository in your CHPC account
 
