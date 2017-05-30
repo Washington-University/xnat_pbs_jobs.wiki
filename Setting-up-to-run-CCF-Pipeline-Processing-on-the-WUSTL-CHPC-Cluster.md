@@ -9,4 +9,14 @@ You will need to get an account on the CCF cluster in order to perform CCF Pipel
 You can start the process of getting an account by emailing the CHPC cluster administrator (Malcolm Tobias) at 
 <mtobias@wustl.edu>.
 
-## Install the 
+In order to run the pipelines and have appropriate access to the data stored in the XNAT archive and the scratch directories, your CHPC account will need to be in the following groups: `1033(connectome)` and `60022(hcpx)`.
+
+For other related activities, your account should also be in the groups: `60023(hcpi)` and 60026(hcp_open)`.
+
+Be sure to request that your account be in these groups when asking for the account to be created. You will probably have to get approval from Dan Marcus <dmarcus@wustl.edu> to be included in those groups.
+
+## Install this repository in your CHPC account
+
+The tools in this [repository](https://github.com/Washington-University/xnat_pbs_jobs) are intended to submit the necessary jobs to the cluster job scheduler to run the HCP Pipelines. You will want to install the tools from this repository into your CHPC account. 
+
+The intent is for you *not* to be doing code development (e.g. editing) these tools from your CHPC account. So you won't want to clone this repository into your CHPC account. Instead 
