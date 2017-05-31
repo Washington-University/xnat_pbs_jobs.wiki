@@ -92,12 +92,12 @@ is to use the `wget` utility that is available on the CHPC. To do so, issue the
 following commands:
 
     $ cd ${HOME}
-	$ mkdir pipeline_tools
-	$ cd pipeline_tools
+    $ mkdir pipeline_tools
+    $ cd pipeline_tools
     $ wget https://github.com/Washington-University/xnat_pbs_jobs/archive/v1.5.0.tar.gz
-	$ tar xvf v1.5.0.tar.gz
-	$ ln -s xnat_pbs_jobs-1.5.0 xnat_pbs_jobs
-	$ rm v1.5.0.tar.gz
+    $ tar xvf v1.5.0.tar.gz
+    $ ln -s xnat_pbs_jobs-1.5.0 xnat_pbs_jobs
+    $ rm v1.5.0.tar.gz
 
 Next, you need to set the environment variables that are used by these tools.
 
@@ -109,22 +109,23 @@ menu-based GUI interface.
 Open gedit with the following commands:
 
     $ cd ${HOME}
-	$ gedit .bash_profile
+    $ gedit .bash_profile
 
 Add the following environment variable setting lines to the end of the
 `.bash_profile` file.
 
     # Indicate that our compute cluster is the CHPC cluster
-	export COMPUTE=CHPC
+    export COMPUTE=CHPC
     
     # Indicate that we are using CHPC clster version "2.0"
-	export CLUSTER="2.0"
+    export CLUSTER="2.0"
 
     # Code and scripts for submitting XNAT-aware PBS jobs to run HCP pipelines
-	export XNAT_PBS_JOBS=${HOME}/pipeline_tools/xnat_pbs_jobs
+    export XNAT_PBS_JOBS=${HOME}/pipeline_tools/xnat_pbs_jobs
 
-You will need to log out and log back in to your CHPC account for these environment
-variable settings to take effect.
+Be sure to save your changes to the `.bash_profile` file. After you've saved your
+changes, you will need to log out and log back in to your CHPC account for these 
+environment variable settings to take effect.
 
 ## 4. Install a repository of example control files for job submitting
 
