@@ -26,6 +26,8 @@ account to be created. You will probably have to get approval from Dan Marcus
 
 ## Step 2. Login to your CHPC account to verify access and change your password
 
+### Step 2a. Pick an SSH Client to use
+
 If your desktop system is Linux system or a Mac OSX system, you should be able
 to start up a terminal window and issue the following commands to login to the
 CHPC. If your desktop system is a Windows system, you will need to use a
@@ -34,6 +36,8 @@ terminal emulator/SSH client program like [MobaXterm](https://mobaxterm.mobatek.
 (There's nothing "endorsed" about the listed terminal emulator/SSH client programs.
 If you already have an SSH client program you're happy using, feel free to keep
 using it.)
+
+### Step 2b. Use your chosen SSH Client to access your CHPC account
 
 Once you are running your Terminal/SSH Client and your CHPC account has been
 created, you should be able to access your account using command similar to the
@@ -57,6 +61,8 @@ logged in to your CHPC account.*
 You may be told that the `The authenticity of host 'login.chpc.wustl.edu'
 can't be established.` You can enter `yes` to confirm that you want to
 continue connecting.
+
+### Step 2c. Change your CHPC account password
 
 You should then be prompted for your password. Enter the password that was
 supplied to you when you were provided the information for your new account. 
@@ -84,6 +90,8 @@ for this repository and find out what the latest release is. In these instructio
 we'll assume that the latest release is `v1.5.0`. You'll need to substitute the
 actual latest release for `v1.5.0` in the example commands below.
 
+### Step 3a. Get the tools/scripts
+
 There are a number of different ways you can download the code from this repository
 into your CHPC account (e.g. using a browser on your desktop system, downloading
 the `.zip` or `.tar.gz` file to your desktop system, and then transferring the
@@ -98,6 +106,8 @@ following commands:
     $ tar xvf v1.5.0.tar.gz
     $ ln -s xnat_pbs_jobs-1.5.0 xnat_pbs_jobs
     $ rm v1.5.0.tar.gz
+
+### Step 3b. Set up your environment
 
 Next, you need to set the environment variables that are used by these tools.
 
@@ -145,11 +155,15 @@ Even though you may seldom make changes that should alter the contents of the
 actual control repository, we'll get the control file examples as a clone of
 the repository instead of as an installation of a release.
 
+### Step 4a. Get the example control files
+
 Get the control files repository using the following commands:
 
     $ cd ${HOME}
     $ cd pipeline_tools
     $ git clone https://github.com/Washington-University/xnat_pbs_jobs_control.git
+
+### Step 4b. Set up your environment
 
 Next, you need to set the environment variable that is used to specify where the 
 control files are located.
@@ -169,12 +183,16 @@ These scripts require Python 3 to be configured for your CHPC account. By defaul
 installed and configured to run for your CHPC account is in the Python 2 series (probably version
 2.6.6.)  
 
+### Step 5a. Set up your account to run Anaconda
+
 We'll use Anaconda to set up your account so that it can use Python 3. First, edit your `${HOME}/.bash_profile` file and add the following lines to the end of that file.
 
     # Set up to run Anaconda
     export PATH=/act/Anaconda3-2.3.0/bin:${PATH}
 
 Save the file, log out, and log back in for this change to take effect.
+
+### Step 5b. Create a Python 3 environment named `python3`
 
 Once you have your PATH configured to allow you to use the Anaconda tool, issue the following commands:
 
@@ -194,7 +212,9 @@ Once you have your PATH configured to allow you to use the Anaconda tool, issue 
     # $ source deactivate
     #
 
-As the messages indicate, once the `python3` environment is created, you can activate the environment by entering a command like: `source activate python3`. You will want to do this each time you try to run a Python script in this set of tools. Go ahead and activate the `python3` environment now.
+### Step 5c. Activate your `python3` environment
+
+As the messages indicate, once the `python3` environment is created, you can activate the environment by entering a command like: `source activate python3`. *You will want to do this each time you try to run a Python script in this set of tools.* Go ahead and activate the `python3` environment now.
 
     $ source activate python3
 
@@ -203,10 +223,14 @@ similar to:
 
     (python3)[<youraccount>@login01 ~]$
 
+### Step 5d. Install prerequisite Python 3 packages
+
 You will also need to install the `requests` package within this activated environment. To do so, make sure your `python3` environment is activated and enter the following command:
 
-   $ conda install requests
+    $ conda install requests
 
 Enter `y` when prompted whether to proceed.
 
+### Step 5e. Setting up your Python path to find the library of code in this set of tools
 
+There are a number of Python modules that are included in this set of tools that 
