@@ -143,46 +143,24 @@ Examples of these control files are in a separate repository.
 It will be common for you to edit these files to control the jobs you submit.
 Even though you may seldom make changes that should alter the contents of the
 actual control repository, we'll get the control file examples as a clone of
-the resository instead of as an installation of a release.
+the repository instead of as an installation of a release.
 
 Get the control files repository using the following commands:
 
     $ cd ${HOME}
-	$ cd pipeline_tools
-	$ git clone https://github.com/Washington-University/xnat_pbs_jobs_control.git
+    $ cd pipeline_tools
+    $ git clone https://github.com/Washington-University/xnat_pbs_jobs_control.git
+
+Next, you need to set the environment variable that is used to specify where the 
+control files are located.
+
+As before, open the `${HOME}/.bash_profile` file in a text editor and add the following
+line to the end of the file.
+
+    # Control files for XNAT PBS JOBS
+    export XNAT_PBS_JOBS_CONTROL=${HOME}/pipeline_tools/xnat_pbs_jobs_control
 
 
-
-
-
-
-
-
-
-## x. Set up environment
-
-Before trying to submit any jobs, you will need to set up some environment variables.
-
-A number of text editors are installed on the CHPC systems and available for you to
-use: emacs, nano, vi/vim, and gedit. If you don't know which one to use, just
-use gedit for now. You can start gedit by simply typing `gedit` at the command
-line.
-
-In your text editor, open the file `~/.bash_profile` and add the following
-environment variable setting lines at the end of the file.
-
-    # Indicate that our compute cluster is the CHPC cluster
-	export COMPUTE=CHPC
-    
-    # Indicate that we are using CHPC cluster version "2.0"
-	export CLUSTER="2.0"
-	
-    # Code and scripts for submitting XNAT aware PBS jobs to run pipelines
-	export XNAT_PBS_JOBS=${HOME}/pipeline_tools/xnat_pbs_jobs
-
-	# Control files for XNAT PBS JOBS
-	export XNAT_PBS_JOBS_CONTROL=${HOME}/pipeline_tools/xnat_pbs_jobs_control
-	
 
 
 
