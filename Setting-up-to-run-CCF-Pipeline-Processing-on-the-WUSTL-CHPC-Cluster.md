@@ -160,7 +160,8 @@ line to the end of the file.
     # Control files for XNAT PBS JOBS
     export XNAT_PBS_JOBS_CONTROL=${HOME}/pipeline_tools/xnat_pbs_jobs_control
 
-
+As above, you will need to save the changes to the `.bash_profile` file and log out and 
+log back in to your CHPC account for these changes to take effect.
 
 
 
