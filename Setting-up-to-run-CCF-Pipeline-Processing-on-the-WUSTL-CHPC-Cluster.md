@@ -1,6 +1,6 @@
 # Setting up to run CCF Pipeline Processing on the WUSTL CHPC Cluster
 
-## 1. Get a CHPC account
+## Step 1. Get a CHPC account
 
 The [Connectome Coordination Facility (CCF)](https://www.humanconnectome.org/ccf)
 Pipeline Processing is currently run on the [Washington University in St. Louis (WUSTL)](https://www.wustl.edu)
@@ -24,7 +24,7 @@ Be sure to request that your account be in these groups when asking for the
 account to be created. You will probably have to get approval from Dan Marcus
 <dmarcus@wustl.edu> to be included in those groups.
 
-## 2. Login to your CHPC account to verify access and change your password
+## Step 2. Login to your CHPC account to verify access and change your password
 
 If your desktop system is Linux system or a Mac OSX system, you should be able
 to start up a terminal window and issue the following commands to login to the
@@ -70,7 +70,7 @@ do not have to enter your password every time you open up a terminal/SSH
 connection to your account on the CHPC cluster. Doing so is not (yet) covered
 in this documentation.
 
-## 3. Install this repository in your CHPC account
+## Step 3. Install this repository in your CHPC account
 
 The tools in this [repository](https://github.com/Washington-University/xnat_pbs_jobs)
 are intended to submit the necessary jobs to the cluster job scheduler to run
@@ -127,7 +127,7 @@ Be sure to save your changes to the `.bash_profile` file. After you've saved you
 changes, you will need to log out and log back in to your CHPC account for these 
 environment variable settings to take effect.
 
-## 4. Install a repository of example control files for job submitting
+## Step 4. Install a repository of example control files for job submitting
 
 The tools in this repository make use of control files. You will be editing these
 control files to determine some aspects of how jobs are submitted.
@@ -163,6 +163,20 @@ line to the end of the file.
 As above, you will need to save the changes to the `.bash_profile` file and log out and 
 log back in to your CHPC account for these changes to take effect.
 
+## Step 5. Set up Python 3 usage for your CHPC account
+
+These scripts require Python 3 to be configured for your CHPC account. By default, the Python version
+installed and configured to run for your CHPC account is in the Python 2 series (probably version
+2.6.6.)  
+
+We'll use Anaconda to set up your account so that it can use Python 3. First, edit your `${HOME}/.bash_profile` file and add the following lines to the end of that file.
+
+    # Set up to run Anaconda
+    export PATH=/act/Anaconda3-2.3.0/bin:${PATH}
+
+Save the file, log out, and log back in for this change to take effect.
+
+Once you have your PATH configured to allow you to use the Anaconda tool, issue the following commands:
 
 
 
