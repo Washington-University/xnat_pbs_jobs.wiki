@@ -56,7 +56,8 @@ continue connecting.
 You should then be prompted for your password. Enter the password that was
 supplied to you when you were provided the information for your new account. 
 
-Next, follow the instructions provided at [How do I change my password?](http://mgt2.chpc.wustl.edu/wiki119/index.php/How_do_I_change_my_password%3F)
+Next, follow the instructions provided at
+[How do I change my password?](http://mgt2.chpc.wustl.edu/wiki119/index.php/How_do_I_change_my_password%3F)
 to change your CHPC account password.
 
 You may want to create SSH keys for accessing the CHPC cluster so that you
@@ -83,9 +84,99 @@ into your CHPC account (e.g. using a browser on your desktop system, downloading
 the `.zip` or `.tar.gz` file to your desktop system, and then transferring the
 file over to your CHPC account). But the most straightforward way to get the code
 is to use the `wget` utility that is available on the CHPC. To do so, issue the
-following command.
+following commands:
 
+    $ cd ${HOME}
+	$ mkdir pipeline_tools
+	$ cd pipeline_tools
     $ wget https://github.com/Washington-University/xnat_pbs_jobs/archive/v1.5.0.tar.gz
+	$ tar xvf v1.5.0.tar.gz
+	$ ln -s xnat_pbs_jobs-1.5.0 xnat_pbs_jobs
+	$ rm v1.5.0.tar.gz
 
-Don't forget to substitute the actual version number for `v1.5.0` in the above
-command.
+Next, you need to set the environment variables that are used by these tools.
+
+There are a number of text editors installed on the CHPC systems for you to use:
+emacs, nano, vi/vim, and gedit. If you are not familiar with any of these and
+don't know which one to use, just use gedit for now. It has a fairly standard,
+menu-based GUI interface.
+
+Open gedit with the following commands:
+
+    $ cd ${HOME}
+	$ gedit .bash_profile
+
+Add the following environment variable setting lines to the end of the
+`.bash_profile` file.
+
+    # Indicate that our compute cluster is the CHPC cluster
+	export COMPUTE=CHPC
+    
+    # Indicate that we are using CHPC clster version "2.0"
+	export CLUSTER="2.0"
+
+    # Code and scripts for submitting XNAT-aware PBS jobs to run HCP pipelines
+	export XNAT_PBS_JOBS=${HOME}/pipeline_tools/xnat_pbs_jobs
+
+## 4. Install a repository of example control files for job submitting
+
+The tools in this repository make use of control files. You will be editing these
+control files to determine some aspects of how jobs are submitted.
+
+For example,
+* The resource limits for certain jobs are specified in *initialization* files. 
+* The amount and kind of output produced on screen as jobs are submitted is
+  controled by settings in *configuration* files.
+* The sessions and subjects processed are specified in *input data* files
+
+Examples of these control files are in a separate repository.
+
+It will be common for you to edit these files to control the jobs you submit.
+Even though you may seldom make changes that should alter the contents of the
+actual control repository, we'll get the examples as a clone of the resository
+instead of as an installation of a release.
+
+Get the control files repository using the following commands:
+
+    $ cd ${HOME}
+	$ cd pipeline_tools
+	$ git clone https://github.com/Washington-University/xnat_pbs_jobs_control.git
+
+
+
+
+
+
+
+
+
+## x. Set up environment
+
+Before trying to submit any jobs, you will need to set up some environment variables.
+
+A number of text editors are installed on the CHPC systems and available for you to
+use: emacs, nano, vi/vim, and gedit. If you don't know which one to use, just
+use gedit for now. You can start gedit by simply typing `gedit` at the command
+line.
+
+In your text editor, open the file `~/.bash_profile` and add the following
+environment variable setting lines at the end of the file.
+
+    # Indicate that our compute cluster is the CHPC cluster
+	export COMPUTE=CHPC
+    
+    # Indicate that we are using CHPC cluster version "2.0"
+	export CLUSTER="2.0"
+	
+    # Code and scripts for submitting XNAT aware PBS jobs to run pipelines
+	export XNAT_PBS_JOBS=${HOME}/pipeline_tools/xnat_pbs_jobs
+
+	# Control files for XNAT PBS JOBS
+	export XNAT_PBS_JOBS_CONTROL=${HOME}/pipeline_tools/xnat_pbs_jobs_control
+	
+
+
+
+
+
+
