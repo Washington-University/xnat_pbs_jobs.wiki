@@ -47,7 +47,12 @@ named `<youraccount>`. You will need to substitute your actual account name
 
 *Note: Your SSH client may have some other mechanism for using SSH to connect
 to your account on the CHPC. But the "machine" you should connect to is
-`login.chpc.wustl.edu`.*
+`login.chpc.wustl.edu`. The `-Y` in the above command enables X11 forwarding.
+That is, it sets things up so that GUI-based programs that you run while logged
+in to your CHPC account show there interface on your local system. You will need
+to enable X11 forwarding using whatever mechanism your SSH client uses
+in order to use GUI-based programs (like emacs or gedit mentioned below) while
+logged in to your CHPC account.*
 
 You may be told that the `The authenticity of host 'login.chpc.wustl.edu'
 can't be established.` You can enter `yes` to confirm that you want to
@@ -118,6 +123,9 @@ Add the following environment variable setting lines to the end of the
     # Code and scripts for submitting XNAT-aware PBS jobs to run HCP pipelines
 	export XNAT_PBS_JOBS=${HOME}/pipeline_tools/xnat_pbs_jobs
 
+You will need to log out and log back in to your CHPC account for these environment
+variable settings to take effect.
+
 ## 4. Install a repository of example control files for job submitting
 
 The tools in this repository make use of control files. You will be editing these
@@ -133,8 +141,8 @@ Examples of these control files are in a separate repository.
 
 It will be common for you to edit these files to control the jobs you submit.
 Even though you may seldom make changes that should alter the contents of the
-actual control repository, we'll get the examples as a clone of the resository
-instead of as an installation of a release.
+actual control repository, we'll get the control file examples as a clone of
+the resository instead of as an installation of a release.
 
 Get the control files repository using the following commands:
 
