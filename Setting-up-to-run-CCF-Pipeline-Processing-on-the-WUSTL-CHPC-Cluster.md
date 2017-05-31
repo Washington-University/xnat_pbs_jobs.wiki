@@ -178,7 +178,35 @@ Save the file, log out, and log back in for this change to take effect.
 
 Once you have your PATH configured to allow you to use the Anaconda tool, issue the following commands:
 
+    $ conda create --name python3 python=3
+    ...
+    Proceed ([y]/n)? y
+    
+    Fetching packages ...
+    openssl-1.0.2l ...
+    ...
+    
+    #
+    # To activate this environment, use:
+    # $ source activate python3
+    #
+    # To deactivate this environment, use:
+    # $ source deactivate
+    #
 
+As the messages indicate, once the `python3` environment is created, you can activate the environment by entering a command like: `source activate python3`. You will want to do this each time you try to run a Python script in this set of tools. Go ahead and activate the `python3` environment now.
 
+    $ source activate python3
+
+If all works as expected, your command line prompt will now be prefaced with `(python3)` so that it looks 
+similar to:
+
+    (python3)[<youraccount>@login01 ~]$
+
+You will also need to install the `requests` package within this activated environment. To do so, make sure your `python3` environment is activated and enter the following command:
+
+   $ conda install requests
+
+Enter `y` when prompted whether to proceed.
 
 
