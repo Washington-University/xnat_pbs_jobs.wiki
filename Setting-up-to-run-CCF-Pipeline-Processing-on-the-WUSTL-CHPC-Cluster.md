@@ -140,6 +140,9 @@ Add the following environment variable setting lines to the end of the
     # Location where data is placed outside of ConnectomeDB for pipeline processing
     # a.k.a. "the build space"
     export XNAT_PBS_JOBS_BUILD_DIR=/HCP/hcpdb/build_ssd/chpc/BUILD
+    
+    # Tools (binaries and scripts) supplied by NRG that are needed
+    export NRG_PACKAGES=/HCP/NRG/nrgpackages
 
 Be sure to save your changes to the `.bash_profile` file. After you've saved your
 changes, you will need to log out and log back in to your CHPC account for these 
