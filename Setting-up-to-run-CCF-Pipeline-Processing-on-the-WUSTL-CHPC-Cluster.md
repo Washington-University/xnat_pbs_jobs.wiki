@@ -137,6 +137,10 @@ Add the following environment variable setting lines to the end of the
     # after pipeline runs
     export XNAT_PBS_JOBS_LOG_DIR=/HCP/hcpdb/build_ssd/chpc/logs/pbs
 
+    # Location where data is placed outside of ConnectomeDB for pipeline processing
+    # a.k.a. "the build space"
+    export XNAT_PBS_JOBS_BUILD_DIR=/HCP/hcpdb/build_ssd/chpc/BUILD
+
 Be sure to save your changes to the `.bash_profile` file. After you've saved your
 changes, you will need to log out and log back in to your CHPC account for these 
 environment variable settings to take effect.
