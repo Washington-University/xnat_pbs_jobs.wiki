@@ -133,6 +133,10 @@ Add the following environment variable setting lines to the end of the
     # Code and scripts for submitting XNAT-aware PBS jobs to run HCP pipelines
     export XNAT_PBS_JOBS=${HOME}/pipeline_tools/xnat_pbs_jobs
 
+    # Location to store log files that should not be pushed back into ConnectomeDB
+    # after pipeline runs
+    export XNAT_PBS_LOG_DIR=/HCP/hcpdb/build_ssd/chpc/logs/pbs
+
 Be sure to save your changes to the `.bash_profile` file. After you've saved your
 changes, you will need to log out and log back in to your CHPC account for these 
 environment variable settings to take effect.
