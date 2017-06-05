@@ -249,9 +249,9 @@ In the files listed, look for a directory named `python3.5`, `python3.6`, or som
 
 Create a text file in the `site-packages` directory named `pipeline_tools_lib.pth`.
 
-Put text similar to the following in your `pipeline_tools_lib.pth` file:
+Put a single line of text similar to the following in your `pipeline_tools_lib.pth` file:
 
-    /home/<your-account
+    /home/<youraccount>/pipeline_tools/xnat_pbs_jobs/lib
 
 
 
