@@ -144,6 +144,9 @@ Add the following environment variable setting lines to the end of the
     # Tools (binaries and scripts) supplied by NRG that are needed
     export NRG_PACKAGES=/HCP/NRG/nrgpackages
 
+    # Some utilities for working with XNAT from the command line
+    export XNAT_UTILS_HOME=/export/HCP/xnat_utilities
+
 Be sure to save your changes to the `.bash_profile` file. After you've saved your
 changes, you will need to log out and log back in to your CHPC account for these 
 environment variable settings to take effect.
@@ -156,7 +159,7 @@ control files to determine some aspects of how jobs are submitted.
 For example,
 * The resource limits for certain jobs are specified in *initialization* files. 
 * The amount and kind of output produced on screen as jobs are submitted is
-  controled by settings in *configuration* files.
+  controlled by settings in *configuration* files.
 * The sessions and subjects processed are specified in *input data* files
 
 Examples of these control files are in a separate repository.
@@ -263,8 +266,6 @@ Create a text file in the `site-packages` directory named `pipeline_tools_lib.pt
 Put a single line of text similar to the following in your `pipeline_tools_lib.pth` file:
 
     /home/<youraccount>/pipeline_tools/xnat_pbs_jobs/lib
-
-
 
 
 
