@@ -223,6 +223,8 @@ similar to:
 
     (python3)[<youraccount>@login01 ~]$
 
+You will need to issue this `source activate python3` command each time you log in and are about to submit jobs for running HCP Pipelines.  
+
 ### Step 5d. Install prerequisite Python 3 packages
 
 You will also need to install the `requests` package within this activated environment. To do so, make sure your `python3` environment is activated and enter the following command:
@@ -233,4 +235,26 @@ Enter `y` when prompted whether to proceed.
 
 ### Step 5e. Setting up your Python path to find the library of code in this set of tools
 
-There are a number of Python modules that are included in this set of tools that 
+There are a number of Python modules that are included in this set of tools that are *library* modules. Your Python 3 environment must be set up in such a way that these modules can be found. The easiest way to do this is to create a `.pth` file in your Anaconda `site-packages` directory for the `python3` environment that you just created.
+
+Take the following steps:
+
+    $ cd ~/.conda/envs/python3/lib
+    $ ls
+
+In the files listed, look for a directory named `python3.5`, `python3.6`, or something similar. That directory will contain the based installation of the Python version you are using. Whether it is named `python3.5`, `python3.6`, or `python3.<whatever>` will depend on what was the latest version of the Python 3 series when you created this environment. Change into that directory and then work your way further down into the `site-packages` directory:
+
+    $ cd python3.6
+    $ cd site-packages
+
+Create a text file in the `site-packages` directory named `pipeline_tools_lib.pth`.
+
+Put text similar to the following in your `pipeline_tools_lib.pth` file:
+
+    /home/<your-account
+
+
+
+
+
+
