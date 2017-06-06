@@ -147,6 +147,9 @@ Add the following environment variable setting lines to the end of the
     # Some utilities for working with XNAT from the command line
     export XNAT_UTILS_HOME=/export/HCP/xnat_utilities
 
+    # Location of older XNAT Pipeline Engine
+    export XNAT_PBS_JOBS_PIPELINE_ENGINE=/export/HCP/pipeline
+
 Be sure to save your changes to the `.bash_profile` file. After you've saved your
 changes, you will need to log out and log back in to your CHPC account for these 
 environment variable settings to take effect.
