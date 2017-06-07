@@ -42,9 +42,4 @@ This file contains `bash` code statements that will be `sourced` before the each
 
 The `SubmitStructuralPreprocessingBatch.ini` file is used to specify things such as resource limits, the stage of processing to submit jobs for, and the name of the database resource in which to place results.
 
-##  
-
-
-## Step : Validate/Modify your `SubmitStructuralPreprocessingBatch.ini` file
-
-XNAT_PBS_JOBS_CONTROL
+TBW
