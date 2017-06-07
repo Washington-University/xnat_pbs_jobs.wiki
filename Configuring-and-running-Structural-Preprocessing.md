@@ -9,7 +9,18 @@ In your `XNAT_PBS_JOB_CONTROL` directory (i.e. the path specified in the `XNAT_P
 * `StructuralPreprocessing.SetUp.sh`
    - Contains environment variable settings and any other set up tasks that must be done before each submitted pipeline processing job can be run.
 
+Of these files, the `subjects` file is the one you'll be editing most often.
 
-## Step 1: Validate/Modify your `SubmitStructuralPreprocessingBatch.ini` file
+## Specifying subjects to process
+
+The `SubmitStructuralPreprocessingBatch.subjects` file contains a list of subjects for which to submit Structural Preprocessing pipeline jobs. The subjects are listed, one per line, in the following form:
+
+    <db-project>:<subject-id>:<scan>
+
+
+
+
+
+## Step : Validate/Modify your `SubmitStructuralPreprocessingBatch.ini` file
 
 XNAT_PBS_JOBS_CONTROL
