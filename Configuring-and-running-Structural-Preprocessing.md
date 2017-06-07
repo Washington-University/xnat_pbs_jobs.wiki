@@ -1,7 +1,7 @@
 In your `XNAT_PBS_JOB_CONTROL` directory (i.e. the path specified in the `XNAT_PBS_JOB_CONTROL` environment variable, there are several files that are used to control the submission process for the Structural Preprocessing pipeline. These files are:
 
 * `SubmitStructuralPreprocessingBatch.ini` 
-   - Used to specify job submittal parameters such as the stage of processing to complete, the name of the output resource to create with the results, the resource limits for the processing job, etc.
+   - Used to specify job submission parameters such as the stage of processing to complete, the name of the output resource to create with the results, the resource limits for the processing job, etc.
 * `SubmitStructuralPreprocessingBatch.logging.conf`
    - Used to configure how much logging or debugging information is presented to you during job submissions.
 * `SubmitStructuralPreprocessingBatch.subjects`
@@ -11,14 +11,38 @@ In your `XNAT_PBS_JOB_CONTROL` directory (i.e. the path specified in the `XNAT_P
 
 Of these files, the `subjects` file is the one you'll be editing most often.
 
-## Specifying subjects to process
+## `SubmitStructuralPreprocessingBatch.subject` - Specifying subjects to process
 
 The `SubmitStructuralPreprocessingBatch.subjects` file contains a list of subjects for which to submit Structural Preprocessing pipeline jobs. The subjects are listed, one per line, in the following form:
 
     <db-project>:<subject-id>:<scan>
 
+where <db-project> is the Database Project for the subject, <subject-id> is the subject's ID within the project, and <scan> specifies the scan (or scans) to process.
 
+An example subject specification would look like:
 
+    PipelineTest:100307:all
+
+This would mean that you want to submit pipeline processing jobs for the subject with ID `100307` in the `PipelineTest` project. For some pipelines, the processing is done separately for each scan (e.g. rfMRI_REST1_RL would be processed separately from rfMRI_REST1_LR and from rfMRI_REST2_RL, etc.) In that case, you need to specify the scan for which to submit jobs. In the case of Structural Preprocessing, there is not separate processing done for each scan or scan type, so for the <scan> field, we just use the `all` indicator.
+
+The `:` delimiter is required. Any line in the `subjects` file that starts with a `#` (specifically has the `#` in the first column) is a treated as a comment. Blank lines are also ignored.
+
+To specify a group of subjects for which to submit jobs for Structural Preprocessing, include a line like the above for each subject you want to submit jobs for.
+
+## `StructuralPreprocessing.SetUp.sh` - specifying and configuring tools
+
+This file contains `bash` code statements that will be `sourced` before the each processing job. This is where you would specify the paths to things such as:
+
+* The version of Connectome Workbench to use
+* The version of FSL to use
+* The version of FreeSurfer to use
+* The version of the HCP Pipeline Scripts to use
+
+## `SubmitStructuralPreprocessingBatch.ini` - specifying job parameters
+
+The `SubmitStructuralPreprocessingBatch.ini` file is used to specify things such as resource limits, the stage of processing to submit jobs for, and the name of the database resource in which to place results.
+
+##  
 
 
 ## Step : Validate/Modify your `SubmitStructuralPreprocessingBatch.ini` file
