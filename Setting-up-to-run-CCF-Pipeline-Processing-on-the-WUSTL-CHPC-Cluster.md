@@ -138,14 +138,17 @@ Add the following environment variable setting lines to the end of the
     # Code and scripts for submitting XNAT-aware PBS jobs to run HCP pipelines
     export XNAT_PBS_JOBS=${HOME}/pipeline_tools/xnat_pbs_jobs
 
-    # Location to store log files that should not be pushed back into ConnectomeDB
+    # Location to store log files that should not be pushed back into XNAT DB
     # after pipeline runs
     export XNAT_PBS_JOBS_LOG_DIR=/HCP/hcpdb/build_ssd/chpc/logs/pbs
 
-    # Location where data is placed outside of ConnectomeDB for pipeline processing
+    # Location where data is placed outside of XNAT DB for pipeline processing
     # a.k.a. "the build space"
     export XNAT_PBS_JOBS_BUILD_DIR=/HCP/hcpdb/build_ssd/chpc/BUILD
     
+    # Location of the XNAT archive with which these jobs will be interacting
+    export XNAT_PBS_JOBS_ARCHIVE_ROOT=/HCP/hcpdb/archive
+
     # Tools (binaries and scripts) supplied by NRG that are needed
     export NRG_PACKAGES=/HCP/NRG/nrgpackages
 
@@ -281,6 +284,8 @@ Create a text file in the `site-packages` directory named `pipeline_tools_lib.pt
 Put a single line of text similar to the following in your `pipeline_tools_lib.pth` file:
 
     /home/<youraccount>/pipeline_tools/xnat_pbs_jobs/lib
+
+Save the file.
 
 
 
