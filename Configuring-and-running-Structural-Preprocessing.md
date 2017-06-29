@@ -55,17 +55,17 @@ It takes the form of a standard [INI file](https://en.wikipedia.org/wiki/INI_fil
 
 For Structural Preprocessing, the relevant keys are:
 
-### `CleanOutputFirst`
+`CleanOutputFirst`
 
 This takes a boolean value (`True` or `False`) and determines whether an existing output resource in the XNAT database archive is removed before jobs are submitted.
 
-### `WalltimeLimitHours`
+`WalltimeLimitHours`
 
 The processing job will be submitted with this value used as the walltime limit for the duration of the job. The value is specified in hours.
 
-### `VmemLimitGbs`
+`VmemLimitGbs`
 
 The processing job will be submitted with this value used as the virtual memory limit. The value is specified in GBs.
 
-### ProcessingStage
+ProcessingStage
 
