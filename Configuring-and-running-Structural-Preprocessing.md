@@ -7,17 +7,18 @@ The control files used are:
      + the stage of processing to complete (e.g. `PREPARE_SCRIPTS`, `GET_DATA`, `PROCESS_DATA`, `CLEAN_DATA`, 
        or `PUT_DATA`)
      + the name of the output resource to create with the results (e.g. `Structural_preproc`)
-     + the resource limits for the processing job
+     + the resource limits for the processing job (e.g. Walltime limit, Memory Limit)
 * `SubmitStructuralPreprocessingBatch.logging.conf`
    - Used to configure how much logging or debugging information is presented to you during job submissions.
 * `SubmitStructuralPreprocessingBatch.subjects`
    - Used to specify the subjects for which to submit pipeline processing jobs
 * `StructuralPreprocessing.SetUp.sh`
-   - Contains environment variable settings and any other set up tasks that must be done before each submitted pipeline processing job can be run.
+   - Contains environment variable settings and any other set up tasks that must be done before each 
+     submitted pipeline processing job can be run.
 
-Of these files, the `subjects` file is the one you'll be editing most often.
+Of these files, the `.subjects` file is the one you'll be editing most often.
 
-## `SubmitStructuralPreprocessingBatch.subject` - Specifying subjects to process
+## `SubmitStructuralPreprocessingBatch.subjects` - Specifying subjects to process
 
 The `SubmitStructuralPreprocessingBatch.subjects` file contains a list of subjects for which to submit Structural Preprocessing pipeline jobs. The subjects are listed, one per line, in the following form:
 
@@ -28,6 +29,8 @@ where <db-project> is the Database Project for the subject, <subject-id> is the 
 An example subject specification would look like:
 
     PipelineTest:100307:all
+
+This form includes the `all` designation for the <scan> 
 
 This would mean that you want to submit pipeline processing jobs for the subject with ID `100307` in the `PipelineTest` project. For some pipelines, the processing is done separately for each scan (e.g. rfMRI_REST1_RL would be processed separately from rfMRI_REST1_LR and from rfMRI_REST2_RL, etc.) In that case, you need to specify the scan for which to submit jobs. In the case of Structural Preprocessing, there is not separate processing done for each scan or scan type, so for the <scan> field, we just use the `all` indicator.
 
