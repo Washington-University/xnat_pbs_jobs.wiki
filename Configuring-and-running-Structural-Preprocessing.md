@@ -138,4 +138,19 @@ To check on the status of the submitted jobs, use the `qstat` command similar to
     2983288.mgt2.cluster    tbbrown     HCPput   100307.Structura    --      1      1   12gb  04:00:00 H       --                       
     $ 
 
+The first job in the list above (with job ID `2983285.mgt2.cluster` or abbreviated as just `2983285`) is the "get data" job. The second job in the list (`2983286`) is the job the does actual processing, the "processing" job. The third job in the list (`2983287`) is the "clean data" job. Finally, the fourth job in the list (`2983288`) is the "put data" job.
+
+Common status values (shown under the `S` heading) are:
+
+* Q - queued. The job is ready to run and in the queue waiting the run. The job scheduler has not yet assigned resources to the job (processing node, memory, etc.) and started it running.
+* R - running. The job has been assigned resources and is currently running.
+* C - complete or completing. The job has finished but has not yet been removed from `qstat`s records.
+* H - held. The job is in the queue, but cannot run because a condition has been placed upon it that it must wait for in order to be allowed to be run. Typically, this condition is that it must wait for another job to successfully complete. 
+
+In the example shown above, the "get data" job is ready to run, but not yet running; the "processing" job is held because it is waiting for the "get data" job to successfully complete; the "clean data" job is held because it is waiting for the "processing" job to successfully complete; and the "put data" job is held because it is waiting for the "clean data" job to successfully complete.
+
+You can get more information about a particular job by using the Job ID in a `qstat -f <job-id>` command like:
+
+    $ qstat -f 2983286
+
 
