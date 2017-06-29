@@ -53,7 +53,7 @@ named `<youraccount>`. You will need to substitute your actual account name
 to your account on the CHPC. But the "machine" you should connect to is
 `login.chpc.wustl.edu`. The `-Y` in the above command enables X11 forwarding.
 That is, it sets things up so that GUI-based programs that you run while logged
-in to your CHPC account show there interface on your local system. You will need
+in to your CHPC account show their interface on your local system. You will need
 to enable X11 forwarding using whatever mechanism your SSH client uses
 in order to use GUI-based programs (like emacs or gedit mentioned below) while
 logged in to your CHPC account.*
