@@ -83,8 +83,8 @@ are intended to submit the necessary jobs to the cluster job scheduler to run
 the HCP Pipelines. You will want to install the tools from this repository into
 your CHPC account. 
 
-The intent is for you *not* to be doing code development (e.g. editing these tools
-from your CHPC account). So you won't want to clone this repository into your CHPC
+The intent is for you *not* to be doing code development (e.g. editing these tools)
+from your CHPC account. So you won't want to clone this repository into your CHPC
 account. Instead, you should visit the [release page](https://github.com/Washington-University/xnat_pbs_jobs/releases)
 for this repository and find out what the latest release is. In these instructions,
 we'll assume that the latest release is `v1.5.0`. You'll need to substitute the
