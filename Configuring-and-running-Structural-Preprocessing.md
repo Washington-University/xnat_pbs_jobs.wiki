@@ -85,10 +85,57 @@ Indicates the stage of processing for which work should be done or jobs should b
 
 Used to create the name of the session level resource in which the data is placed in the database. In the case of Structural Preprocessing, even though the key indicates that this is the "suffix" for the output resource, it is actually used as the full name of the output resource. In the case of pipelines that are run independently on different scans (e.g. tfMRI_REST1_LR, tfMRI_REST1_RL, tfMRI_REST2_LR, and tfMRI_REST2_LR may be processes independently through Functional Preprocessing), this value would actually be the "suffix" (e.g. preproc) added to the end of the output resource name (e.g. tfMRI_REST1_LR_preproc, tfMRI_REST1_RL_preproc, tfMRI_REST2_LR_preproc, tfMRI_REST2_RL_preproc).
 
-Notice that each of these key values belongs in a *section* of the the INI file. (See the section discussion in the Wikipedia artical [here](https://en.wikipedia.org/wiki/INI_file). In the case of this INI file, the sections correspond to subject IDs. Anything specified in the \[DEFAULT\] section.
+Notice that each of these key values belongs in a *section* of the the INI file. (See the section discussion in the Wikipedia artical [here](https://en.wikipedia.org/wiki/INI_file). In the case of this INI file, the sections correspond to subject IDs. Anything specified in the `\[DEFAULT\]` section applies across subject IDs. But if a particular subject (say subject 100307) requires a higher walltime limit for this processing, that can be specified in a separate section of the INI file that looks something like:
+
+    [100307]
+    WalltimeLimitHours = 900
+
+## `SubmitStructuralPreprocessingBatch.logging.conf` - logging configuration file.
+
+This file would primarily be used by a developer trying to debug the `SubmitStructuralPreprocessingBatch.py` application. Properly setting values in this file requires understanding the Python 3 standard logging mechanism. It's beyond the scope of this documentation to cover configuration of that logging mechanism.
+
+# Submitting Jobs
+
+To submit processing jobs for Structural Preprocessing first edit your `${XNAT_PBS_JOBS_CONTROL}/SubmitStructuralPreprocessingBatch.subjects` file to reflect the subjects/sessions for which you want to submit jobs. Then issue the following commands:
+
+    $ source activate python3
+    $ cd ${XNAT_PBS_JOBS}/StructuralPreprocessing
+    $ ./SubmitStructuralPreprocessingBatch.py
+
+When prompted, enter your database username and password.
+
+The program will report as it reads the configuration file and reads the file specifying the subjects for which to submit jobs. Then it will report information about each subject for which it submits jobs. Submitting the jobs for one subject will look something like:
+
+    $ ./SubmitStructuralPreprocessingBatch.py
+    DB Username: tbbrown
+    DB Password: 
+    SubmitStructuralPreprocessingBatch - INFO - Reading configuration from file: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/./SubmitStructuralPreprocessingBatch.ini
+    SubmitStructuralPreprocessingBatch - INFO - Retrieving subject list from: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/./SubmitStructuralPreprocessingBatch.subjects
+    SubmitStructuralPreprocessingBatch - INFO - -----
+    SubmitStructuralPreprocessingBatch - INFO -  Submitting StructuralPreprocessing jobs for:
+    SubmitStructuralPreprocessingBatch - INFO -                 project: PipelineTest
+    SubmitStructuralPreprocessingBatch - INFO -                 subject: 100307
+    SubmitStructuralPreprocessingBatch - INFO -              put_server: http://db-shadow6.nrg.mir:8080
+    SubmitStructuralPreprocessingBatch - INFO -      clean_output_first: False
+    SubmitStructuralPreprocessingBatch - INFO -        processing_stage: ProcessingStage.PUT_DATA
+    SubmitStructuralPreprocessingBatch - INFO -      walltime_limit_hrs: 24
+    SubmitStructuralPreprocessingBatch - INFO -          vmem_limit_gbs: 32
+    SubmitStructuralPreprocessingBatch - INFO -  output_resource_suffix: Structural_preproc
+    SubmitStructuralPreprocessingBatch - INFO - -----
+    $ 
+
+To check on the status of the submitted jobs, use the `qstat` command similar to the following: (Substitute your own username for `tbbrown` in the examples below.)
+
+    $ qstat -u tbbrown
+
+    mgt2.cluster: 
+                                                                                      Req'd    Req'd       Elap
+    Job ID                  Username    Queue    Jobname          SessID  NDS   TSK   Memory   Time    S   Time
+    ----------------------- ----------- -------- ---------------- ------ ----- ------ ------ --------- - ---------
+    2983285.mgt2.cluster    tbbrown     HCPput   100307.Structura    --      1      1    4gb  04:00:00 Q       --
+    2983286.mgt2.cluster    tbbrown     pe1_24H  100307.Structura    --      1      1   32gb  24:00:00 H       --
+    2983287.mgt2.cluster    tbbrown     pe1_4H   100307.Structura    --      1      1    4gb  04:00:00 H       --
+    2983288.mgt2.cluster    tbbrown     HCPput   100307.Structura    --      1      1   12gb  04:00:00 H       --                       
+    $ 
 
 
-## `SubmitStructuralPreprocessingBatch.logging.conf`
-
-This file 
- 
