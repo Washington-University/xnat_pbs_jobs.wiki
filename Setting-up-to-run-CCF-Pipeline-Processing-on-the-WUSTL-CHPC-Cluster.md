@@ -289,4 +289,5 @@ Save the file.
 
 You should now be able to proceed to submitting jobs to run the HCP Pipelines.
 
+See [Configuring and running Structural Preprocessing](https://github.com/Washington-University/xnat_pbs_jobs/wiki/Configuring-and-running-Structural-Preprocessing) to get started.
 
