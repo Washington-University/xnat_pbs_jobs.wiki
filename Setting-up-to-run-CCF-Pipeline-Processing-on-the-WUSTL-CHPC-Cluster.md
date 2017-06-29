@@ -213,7 +213,10 @@ installed and configured to run for your CHPC account is in the Python 2 series 
 
 We'll use Anaconda to set up your account so that it can use Python 3. First, edit your `${HOME}/.bash_profile` file and add the following lines to the end of that file.
 
-    # Set up to run Anaconda
+    # ============================================================
+    # Environment variables for using Anaconda
+    # ============================================================
+    
     export PATH=/act/Anaconda3-2.3.0/bin:${PATH}
 
 Save the file, log out, and log back in for this change to take effect.
