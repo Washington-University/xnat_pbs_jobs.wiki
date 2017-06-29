@@ -57,7 +57,7 @@ For Structural Preprocessing, the relevant keys are:
 
 `CleanOutputFirst`
 
-This takes a boolean value (`True` or `False`) and determines whether an existing output resource in the XNAT database archive is removed before jobs are submitted.
+This takes a boolean value (`True` or `False`) and determines whether an existing output resource in the XNAT database archive is removed before jobs are submitted. If the output resource is removed before processing begins, then if the processing fails (or fails to properly push its results into the database), then any previous results of running this pipeline will be lost.
 
 `WalltimeLimitHours`
 
@@ -67,5 +67,19 @@ The processing job will be submitted with this value used as the walltime limit 
 
 The processing job will be submitted with this value used as the virtual memory limit. The value is specified in GBs.
 
-ProcessingStage
+`ProcessingStage`
 
+Indicates the stage of processing for which work should be done or jobs should be submitted. The possible values for this key are:
+
+* `PREPARE_SCRIPTS` - Create the processing directory for this run in the build space and write the scripts in that directory that would be submitted as jobs to the scheduler. But do not submit any of the jobs. 
+
+* `GET_DATA` - Prepare the scripts as above and submit a job to run the script that retrieves the input data for this processing and places it in the processing directory in the directory structure expected by the HCP Pipeline scripts (a.k.a. the "CinaB" structure).
+
+* `PROCESS_DATA` - Prepare the scripts, submit the data retrieval job, and submit the job to actually run the Structural Preprocessing on the retrieved data.
+
+* `CLEAN_DATA` - Prepare the scripts, submit the data retrieval job, submit the actual processing job, and submit a job to "clean" the data. "Cleaning" consists of removing any files from the "CinaB" directory structure that were neither modified nor newly created by the processing.
+
+* `PUT_DATA` - Prepare scripts, retrieve data, do actual processing, clean the data, and submit a job to put the data into a session level resource for the subject.
+
+
+ 
