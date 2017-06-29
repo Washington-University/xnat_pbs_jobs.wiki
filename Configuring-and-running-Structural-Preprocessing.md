@@ -3,7 +3,11 @@ In your `XNAT_PBS_JOB_CONTROL` directory (i.e. the path specified in the `XNAT_P
 The control files used are:
 
 * `SubmitStructuralPreprocessingBatch.ini` 
-   - Used to specify job submission parameters such as the stage of processing to complete, the name of the output resource to create with the results, the resource limits for the processing job, etc.
+   - Used to specify job submission parameters such as:
+     + the stage of processing to complete (e.g. `PREPARE_SCRIPTS`, `GET_DATA`, `PROCESS_DATA`, `CLEAN_DATA`, 
+       or `PUT_DATA`)
+     + the name of the output resource to create with the results (e.g. `Structural_preproc`)
+     + the resource limits for the processing job
 * `SubmitStructuralPreprocessingBatch.logging.conf`
    - Used to configure how much logging or debugging information is presented to you during job submissions.
 * `SubmitStructuralPreprocessingBatch.subjects`
