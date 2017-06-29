@@ -287,6 +287,6 @@ Put a single line of text similar to the following in your `pipeline_tools_lib.p
 
 Save the file.
 
-
+You should now be able to proceed to submitting jobs to run the HCP Pipelines.
 
 
