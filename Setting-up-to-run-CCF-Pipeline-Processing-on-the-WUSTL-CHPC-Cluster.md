@@ -181,8 +181,7 @@ the repository instead of as an installation of a release.
 
 Get the control files repository using the following commands:
 
-    $ cd ${HOME}
-    $ cd pipeline_tools
+    $ cd ~/pipeline_tools
     $ git clone https://github.com/Washington-University/xnat_pbs_jobs_control.git
 
 ### Step 4b. Set up your environment
@@ -192,6 +191,11 @@ control files are located.
 
 As before, open the `${HOME}/.bash_profile` file in a text editor and add the following
 line to the end of the file.
+
+    # ============================================================
+    # Environment variables for xnat_pbs_jobs_control
+    # https://github.com/Washington-University/xnat_pbs_jobs_control
+    # ============================================================
 
     # Control files for XNAT PBS JOBS
     export XNAT_PBS_JOBS_CONTROL=${HOME}/pipeline_tools/xnat_pbs_jobs_control
