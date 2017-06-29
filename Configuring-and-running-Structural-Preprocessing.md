@@ -1,4 +1,4 @@
-In your `XNAT_PBS_JOB_CONTROL` directory (i.e. the path specified in the `XNAT_PBS_JOB_CONTROL` environment variable, there are several files that are used to control the submission process for the Structural Preprocessing pipeline. These files are:
+In your `XNAT_PBS_JOB_CONTROL` directory (i.e. the path specified in the `XNAT_PBS_JOB_CONTROL` environment variable) there are several files that are used to control the submission process for the Structural Preprocessing pipeline. These files are:
 
 * `SubmitStructuralPreprocessingBatch.ini` 
    - Used to specify job submission parameters such as the stage of processing to complete, the name of the output resource to create with the results, the resource limits for the processing job, etc.
