@@ -99,7 +99,7 @@ file over to your CHPC account). But the most straightforward way to get the cod
 is to use the `wget` utility that is available on the CHPC. To do so, issue the
 following commands:
 
-    $ cd ${HOME}
+    $ cd
     $ mkdir pipeline_tools
     $ cd pipeline_tools
     $ wget https://github.com/Washington-University/xnat_pbs_jobs/archive/v1.5.0.tar.gz
@@ -118,7 +118,7 @@ menu-based GUI interface.
 
 Open gedit with the following commands:
 
-    $ cd ${HOME}
+    $ cd
     $ gedit .bash_profile
 
 Add the following environment variable setting lines to the end of the
