@@ -124,6 +124,11 @@ Open gedit with the following commands:
 Add the following environment variable setting lines to the end of the
 `.bash_profile` file.
 
+    # ============================================================
+    # Environment variables for xnat_pbs_jobs code
+    # https://github.com/Washington-University/xnat_pbs_jobs
+    # ============================================================
+
     # Indicate that our compute cluster is the CHPC cluster
     export COMPUTE=CHPC
     
