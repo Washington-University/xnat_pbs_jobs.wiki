@@ -18,7 +18,7 @@ the XNAT archive and the scratch directories, your CHPC account will need to be
 in the following groups: `1033(connectome)` and `60022(hcpx)`.
 
 For other related activities, your account should also be in the groups:
-`60023(hcpi)` and 60026(hcp_open)`.
+`60023(hcpi)` and `60026(hcp_open)`.
 
 Be sure to request that your account be in these groups when asking for the
 account to be created. You will probably have to get approval from Dan Marcus
