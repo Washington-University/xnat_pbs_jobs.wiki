@@ -243,7 +243,7 @@ Once you have your PATH configured to allow you to use the Anaconda tool, issue 
 
 ### Step 5c. Activate your `python3` environment
 
-As the messages indicate, once the `python3` environment is created, you can activate the environment by entering a command like: `source activate python3`. *You will want to do this each time you try to run a Python script in this set of tools.* Go ahead and activate the `python3` environment now.
+As the messages indicate, once the `python3` environment is created, you can activate the environment by entering a command like: `source activate python3`. Go ahead and activate the `python3` environment now.
 
     $ source activate python3
 
@@ -252,7 +252,7 @@ similar to:
 
     (python3)[<youraccount>@login01 ~]$
 
-You will need to issue this `source activate python3` command each time you log in and are about to submit jobs for running HCP Pipelines.  
+You will need to issue this `source activate python3` command each time you log in and are about to submit jobs for running HCP Pipelines. It is *not* a good idea however to add this line to one of your `bash` initialization files (e.g. `.bashrc` or `.bash_profile`) because some of the code you will be submitting to run on CHPC nodes using your account requires a different version of Python (v2.7.x).
 
 ### Step 5d. Install prerequisite Python 3 packages
 
