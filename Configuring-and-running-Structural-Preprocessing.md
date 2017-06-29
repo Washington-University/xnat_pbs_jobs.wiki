@@ -61,3 +61,11 @@ This takes a boolean value (`True` or `False`) and determines whether an existin
 
 ### `WalltimeLimitHours`
 
+The processing job will be submitted with this value used as the walltime limit for the duration of the job. The value is specified in hours.
+
+### `VmemLimitGbs`
+
+The processing job will be submitted with this value used as the virtual memory limit. The value is specified in GBs.
+
+### ProcessingStage
+
