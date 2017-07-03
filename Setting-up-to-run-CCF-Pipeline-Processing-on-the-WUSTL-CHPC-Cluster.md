@@ -159,7 +159,10 @@ Add the following environment variable setting lines to the end of the
     export XNAT_PBS_JOBS_PIPELINE_ENGINE=/export/HCP/pipeline
 
     # XNAT Server to use
-    export XNAT_PBS_JOBS_XNAT_SERVER=db.humanconnectome.org
+    export XNAT_PBS_JOBS_XNAT_SERVER=intradb.humanconnectome.org
+
+    # Location of scripts for setting up tools (e.g. FreeSurfer)
+    export XNAT_PBS_JOBS_SETUP_SCRIPTS_HOME=/export/HCP/setup_scripts
 
 Be sure to save your changes to the `.bash_profile` file. After you've saved your
 changes, you will need to log out and log back in to your CHPC account for these 
