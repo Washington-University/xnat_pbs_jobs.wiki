@@ -140,7 +140,7 @@ Add the following environment variable setting lines to the end of the
 
     # Location to store log files that should not be pushed back into XNAT DB
     # after pipeline runs
-    export XNAT_PBS_JOBS_LOG_DIR=/HCP/hcpdb/build_ssd/chpc/logs/pbs
+    export XNAT_PBS_JOBS_LOG_DIR=${HOME}/joblogs
 
     # Location where data is placed outside of XNAT DB for pipeline processing
     # a.k.a. "the build space"
@@ -160,6 +160,13 @@ Add the following environment variable setting lines to the end of the
 
     # XNAT Server to use
     export XNAT_PBS_JOBS_XNAT_SERVER=intradb.humanconnectome.org
+
+    # Location of Perl libraries needed for creating FreeSurfer Assessor
+    export PERL5LIB=${NRG_PACKAGES}/tools/HCP/Freesurfer/freesurfer_includes
+
+    # Add location of ImageMagick installation needed for creating FreeSurfer Assessor
+    # to the PATH
+    export PATH=/export/HCP/ImageMagick-6.6.7/bin:${PATH}
 
 Be sure to save your changes to the `.bash_profile` file. After you've saved your
 changes, you will need to log out and log back in to your CHPC account for these 
@@ -293,4 +300,17 @@ Save the file.
 You should now be able to proceed to submitting jobs to run the HCP Pipelines.
 
 See [Configuring and running Structural Preprocessing](https://github.com/Washington-University/xnat_pbs_jobs/wiki/Configuring-and-running-Structural-Preprocessing) to get started.
+
+## Step 6. Create the joblogs directory
+
+This directory is referenced in the `XNAT_PBS_JOBS_LOG_DIR` environment variable set above.
+Files will *not* be automatically deleted from this directory. So from time-to-time, you'll want to
+clean it up and clear out log files (primarily log files from PUT jobs go here because the other
+log files mostly go in the build directory (`XNAT_PBS_JOBS_BUILD_DIR`) so that they end up
+being put into database resources as records of what processing happened.
+
+Take the following steps:
+
+    $ cd
+    $ mkdir joblogs
 
