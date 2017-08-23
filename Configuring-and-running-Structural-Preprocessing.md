@@ -1,44 +1,51 @@
-In your `XNAT_PBS_JOB_CONTROL` directory (i.e. the path specified in the `XNAT_PBS_JOB_CONTROL` environment variable) there are several files that are used to control the submission process for the Structural Preprocessing pipeline. If you do not have the `XNAT_PBS_JOB_CONTROL` environment variable set and/or haven't installed the XNAT_PBS_JOBS tools or the XNAT_PBS_JOB_CONTROL files, please see [Setting up to run CCF Pipeline Processing on the WUSTL CHPC Cluster](https://github.com/Washington-University/xnat_pbs_jobs/wiki/Setting-up-to-run-CCF-Pipeline-Processing-on-the-WUSTL-CHPC-Cluster)
+In your `XNAT_PBS_JOB_CONTROL` directory (i.e. the path specified in the `XNAT_PBS_JOB_CONTROL` environment variable) there are several files that are used to control the submission process for the Structural Preprocessing pipeline. If you do not have the `XNAT_PBS_JOB_CONTROL` environment variable set and/or haven't installed the XNAT_PBS_JOBS tools and the XNAT_PBS_JOB_CONTROL files, please see [Setting up to run CCF Pipeline Processing on the WUSTL CHPC Cluster](https://github.com/Washington-University/xnat_pbs_jobs/wiki/Setting-up-to-run-CCF-Pipeline-Processing-on-the-WUSTL-CHPC-Cluster)
 
 The control files used are:
 
 * `SubmitStructuralPreprocessingBatch.ini` 
    - Used to specify job submission parameters such as:
      + the stage of processing to complete (e.g. `PREPARE_SCRIPTS`, `GET_DATA`, `PROCESS_DATA`, `CLEAN_DATA`, 
-       or `PUT_DATA`)
+       `PUT_DATA`, or `CHECK_DATA`)
      + the name of the output resource to create with the results (e.g. `Structural_preproc`)
      + the resource limits for the processing job (e.g. Walltime limit, Memory Limit)
 * `SubmitStructuralPreprocessingBatch.logging.conf`
    - Used to configure how much logging or debugging information is presented to you during job submissions.
 * `SubmitStructuralPreprocessingBatch.subjects`
-   - Used to specify the subjects for which to submit pipeline processing jobs
+   - Used to specify the subjects for which to submit pipeline processing jobs when using the *SubmitStructuralPreprocessingBatch* application
 * `StructuralPreprocessing.SetUp.sh`
    - Contains environment variable settings and any other set up tasks that must be done before each 
      submitted pipeline processing job can be run.
+* `StructuralPreprocessingControl.subjects`
+   - Used to specify the list of subject to work with (submit jobs, check status, etc.) when using the
+     *StructuralPreprocessingControl* application
 
-Of these files, the `.subjects` file is the one you'll be editing most often.
+Of these files, the `.subjects` files are the ones you'll likely be editing the most.
 
-## `SubmitStructuralPreprocessingBatch.subjects` - Specifying subjects to process
+## `SubmitStructuralPreprocessingBatch.subjects` - Specifying subjects for which to submit jobs using the *SubmitStructuralPreprocessingBatch* application
 
 The `SubmitStructuralPreprocessingBatch.subjects` file contains a list of subjects for which to submit Structural Preprocessing pipeline jobs. The subjects are listed, one per line, in the following form:
 
-    <db-project>:<subject-id>:<scan>
+    <db-project>:<subject-id>:<classifier>:<scan-spec>
 
-where `<db-project>` is the Database Project for the subject, `<subject-id>` is the subject's ID within the project, and `<scan>` specifies the scan (or scans) to process.
+where `<db-project>` is the Database Project for the subject, `<subject-id>` is the subject's ID within the project, `<classifier>` is the session classifier (e.g. `3T` or `V1_MR`) and `<scan-spec>` specifies the scan (or scans) to process.
 
 An example subject specification would look like:
 
-    PipelineTest:100307:all
+    testproject:HCA6018857:V1_MR:all
 
-This would mean that you want to submit pipeline processing jobs for the subject with ID `100307` in the `PipelineTest` project. For some pipelines, the processing is done separately for each scan (e.g. rfMRI_REST1_RL would be processed separately from rfMRI_REST1_LR and from rfMRI_REST2_RL, etc.) In that case, you need to specify the scan for which to submit jobs. In the case of Structural Preprocessing, there is no separate processing done for each scan or scan type, so for the <scan> field, we just use the `all` indicator.
+This would mean that you want to submit pipeline processing jobs for the session classified as the `V1_MR` session for the subject with ID `HCA6018857` in the `testprojectt` project. For some pipelines, the processing is done separately for each scan (e.g. rfMRI_REST1_RL would be processed separately from rfMRI_REST1_LR and separately from rfMRI_REST2_RL, etc.) In that case, you would need to specify the scan for which to submit jobs. In the case of Structural Preprocessing, there is no separate processing done for each scan or scan type, so for the <scan> field, we just use the `all` indicator.
 
 The `:` delimiter is required. Any line in the `subjects` file that starts with a `#` (specifically has the `#` in the first column) is a treated as a comment. Blank lines are also ignored.
 
 To specify a group of subjects for which to submit jobs for Structural Preprocessing, include a line like the above for each subject for which you want to submit jobs.
 
+## `StructuralPreprocessingControl.subjects`
+
+This file takes the same basic form as the `SubmitStructuralPreprocessingBatch.subjects` file described above. The difference is that these subjects will be used by the *StructuralPreprocessingControl* application. When using the *StructuralPreprocessingControl* application, you will be able to see the status of all subjects listed in this file with regard to running structural preprocessing. Note: The *StructuralPreprocessingControl* application allows you to open a specified subject list file. So you could simply open the `SubmitStructuralPreprocessingBatch.subjects` file in this application. But you'll probably want to keep the file specifying subjects to submit in batches separate from the file specifying subjects to work with in the control application.
+
 ## `StructuralPreprocessing.SetUp.sh` - specifying and configuring tools
 
-This file contains `bash` code statements that will be `sourced` before the each processing job. This is where you would specify the paths to things such as:
+This file contains `bash` statements that will be `sourced` before the each processing job. This is where you would specify the paths to things such as:
 
 * The version/installation of Connectome Workbench to use
 * The version/installation of FSL to use
@@ -81,11 +88,13 @@ Indicates the stage of processing for which work should be done or jobs should b
 
 * `PUT_DATA` - Prepare scripts, retrieve data, do actual processing, clean the data, and submit a job to put the data into a session level resource for the subject.
 
+* `CHECK_DATA` - Run the post-processing script that validates the structural preprocessing output. This "check data" script also adds to the output resource a file indicating whether the structural preprocessing has been validated as successfully complete and a file documenting what checks were done to determine if the structural preprocessing was successfully completed.
+
 `OutputResourceSuffix`
 
 Used to create the name of the session level resource in which the data is placed in the database. In the case of Structural Preprocessing, even though the key indicates that this is the "suffix" for the output resource, it is actually used as the full name of the output resource. In the case of pipelines that are run independently on different scans (e.g. tfMRI_REST1_LR, tfMRI_REST1_RL, tfMRI_REST2_LR, and tfMRI_REST2_LR may be processes independently through Functional Preprocessing), this value would actually be the "suffix" (e.g. preproc) added to the end of the output resource name (e.g. tfMRI_REST1_LR_preproc, tfMRI_REST1_RL_preproc, tfMRI_REST2_LR_preproc, tfMRI_REST2_RL_preproc).
 
-Notice that each of these key values belongs in a *section* of the the INI file. (See the section discussion in the Wikipedia artical [here](https://en.wikipedia.org/wiki/INI_file). In the case of this INI file, the sections correspond to subject IDs. Anything specified in the `\[DEFAULT\]` section applies across subject IDs. But if a particular subject (say subject 100307) requires a higher walltime limit for this processing, that can be specified in a separate section of the INI file that looks something like:
+Notice that each of these key values belongs in a *section* of the the INI file. (See the section discussion in the Wikipedia artical [here](https://en.wikipedia.org/wiki/INI_file). In the case of this INI file, the sections correspond to subject IDs. Anything specified in the `\[DEFAULT\]` section applies across subject IDs. But if, for example, a particular subject (say subject 100307) requires a higher walltime limit for this processing, that can be specified in a separate section of the INI file that looks something like:
 
     [100307]
     WalltimeLimitHours = 900
@@ -94,26 +103,27 @@ Notice that each of these key values belongs in a *section* of the the INI file.
 
 This file would primarily be used by a developer trying to debug the `SubmitStructuralPreprocessingBatch.py` application. Properly setting values in this file requires understanding the Python 3 standard logging mechanism. It's beyond the scope of this documentation to cover configuration of that logging mechanism.
 
-# Submitting Jobs
+# Submitting Jobs using the *SubmitStructuralPreprocessingBatch* application
 
 To submit processing jobs for Structural Preprocessing first edit your `${XNAT_PBS_JOBS_CONTROL}/SubmitStructuralPreprocessingBatch.subjects` file to reflect the subjects/sessions for which you want to submit jobs. Then issue the following commands:
 
-    $ source activate python3
-    $ cd ${XNAT_PBS_JOBS}/StructuralPreprocessing
-    $ ./SubmitStructuralPreprocessingBatch.py
+    $ cd ${XNAT_PBS_JOBS}
+    $ cd StructuralPreprocessing
+    $ ./SubmitStructuralPreprocessingBatch.sh
 
-When prompted, enter your database username and password.
+When prompted, enter your _database_ username and password (e.g. your ConnectomeDB username and password or your IntraDB username and password.)
 
 The program will report as it reads the configuration file and reads the file specifying the subjects for which to submit jobs. Then it will report information about each subject for which it submits jobs. Submitting the jobs for one subject will look something like:
 
-    $ ./SubmitStructuralPreprocessingBatch.py
+    $ ./SubmitStructuralPreprocessingBatch.sh
     DB Username: tbbrown
     DB Password: 
-    SubmitStructuralPreprocessingBatch - INFO - Reading configuration from file: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/./SubmitStructuralPreprocessingBatch.ini
-    SubmitStructuralPreprocessingBatch - INFO - Retrieving subject list from: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/./SubmitStructuralPreprocessingBatch.subjects
-    SubmitStructuralPreprocessingBatch - INFO - -----
-    SubmitStructuralPreprocessingBatch - INFO -  Submitting StructuralPreprocessing jobs for:
-    SubmitStructuralPreprocessingBatch - INFO -                 project: PipelineTest
+    Retrieving subject list from: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/SubjectStructuralPreprocessingBatch.subjects
+    Reading configuration from file: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/SubmitStructuralPreprocessingBatch.ini
+    -----
+            Submitting StructuralPreprocessing jobs for:
+                           project: PipelineTest
+
     SubmitStructuralPreprocessingBatch - INFO -                 subject: 100307
     SubmitStructuralPreprocessingBatch - INFO -              put_server: http://db-shadow6.nrg.mir:8080
     SubmitStructuralPreprocessingBatch - INFO -      clean_output_first: False
@@ -124,9 +134,9 @@ The program will report as it reads the configuration file and reads the file sp
     SubmitStructuralPreprocessingBatch - INFO - -----
     $ 
 
-To check on the status of the submitted jobs, use the `qstat` command similar to the following: (Substitute your own username for `tbbrown` in the examples below.)
+To check on the status of the submitted jobs, use the `qstat` command similar to the following: 
 
-    $ qstat -u tbbrown
+    $ qstat -u $USER
 
     mgt2.cluster: 
                                                                                       Req'd    Req'd       Elap
