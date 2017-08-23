@@ -51,7 +51,7 @@ This file contains `bash` statements that will be `sourced` before the each proc
 * The version/installation of FSL to use
 * The version/installation of FreeSurfer to use
 * The version/installation of the HCP Pipeline Scripts to use
-  * **NOTE: THIS IS A FILE YOU SHOULD CHECK**  **YOU ARE LIKELY TO NEED TO VERIFY THAT THE HCPPIPEDIR ENVIRONMENT VARIABLE IS SET CORRECTLY**
+  * **NOTE: THIS IS A FILE YOU SHOULD CHECK!**  **YOU ARE LIKELY TO NEED TO VERIFY THAT THE HCPPIPEDIR ENVIRONMENT VARIABLE IS SET CORRECTLY!**
 
 ## `SubmitStructuralPreprocessingBatch.ini` - specifying job parameters
 
