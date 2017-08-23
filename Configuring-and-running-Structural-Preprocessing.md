@@ -210,7 +210,8 @@ Notice that the *CheckStructuralPreprocessingPrereqsBatch* application can be us
 
 # Using the *StructuralPreprocessingControl* application to both check status and submit new processing jobs
 
-The 
+The *StructuralPreprocessingControl* application is a small GUI application that 
+
 
 
 
