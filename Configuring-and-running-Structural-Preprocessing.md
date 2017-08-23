@@ -225,3 +225,8 @@ The initial GUI will look similar to:
 
 ![StructuralPreprocessingControl - Figure 1](https://raw.githubusercontent.com/wiki/Washington-University/xnat_pbs_jobs/StructuralPreprocessingControl.1.png)
 
+Open a subjects file by selecting the File --> Open option and selecting a file to open. The file open dialog will default to looking in the directory specified in the XNAT_PBS_JOBS_CONTROL
+environment variable. The file you are most likely to want to open is the `StructuralPreprocessingControl.subjects`. Once a subjects file is opened, the interface will show the status
+information for all subjects/sessions listed in the file. It will look similar to:
+
+![StructuralPreprocessingControl - Figure 2](https://raw.githubusercontent.com/wiki/Washington-University/xnat_pbs_jobs/StructuralPreprocessingControl.2.png)
