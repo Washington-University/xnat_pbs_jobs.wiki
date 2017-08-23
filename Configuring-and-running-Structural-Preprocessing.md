@@ -191,7 +191,8 @@ You can get more information about a particular job by using the Job ID in a `qs
 
 # Checking the current status of jobs use the *CheckStructuralPreprocessingCompletionBatch* application
 
-The *CheckStructuralPreprocessingCompletionBatch* application checks the status of structural preprocessing for subjects listed in the `${XNAT_PBS_JOBS_CONTROL}/CheckStructuralPreprocessingCompletionBatch.subjects` file. Using this application looks something like:
+The *CheckStructuralPreprocessingCompletionBatch* application checks the status of structural preprocessing for subjects listed in the `${XNAT_PBS_JOBS_CONTROL}/CheckStructuralPreprocessingCompletionBatch.subjects` file.
+Using this application looks something like:
 
     $ cd $XNAT_PBS_JOBS
     $ cd StructuralPreprocessing
@@ -210,8 +211,17 @@ Notice that the *CheckStructuralPreprocessingPrereqsBatch* application can be us
 
 # Using the *StructuralPreprocessingControl* application to both check status and submit new processing jobs
 
-The *StructuralPreprocessingControl* application is a small GUI application that 
+The *StructuralPreprocessingControl* application is a small GUI application that can be used to both monitor the status of Structural Preprocessing jobs and launch Structural Preprocessing jobs.
+The primary input to the *StructuralPreprocessingControl* application is a subject/session list which is similar in form to the primary inputs to the *CheckStructuralPreprocessingCompletionBatch*
+application and the *SubmitStructuralPreprocessingBatch* application.
 
+Start the the *SubmitStructuralPreprocessingBatch* application as follows:
+
+    $ cd $XNAT_PBS_JOBS
+	$ cd StructuralPreprocessing
+	$ ./StructuralPreprocessingControl.sh
+
+The initial GUI will look similar to:
 
 ![StructuralPreprocessingControl - Figure 1](https://raw.githubusercontent.com/wiki/Washington-University/xnat_pbs_jobs/StructuralPreprocessingControl.1.png)
 
