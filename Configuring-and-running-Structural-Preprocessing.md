@@ -92,6 +92,8 @@ Indicates the stage of processing for which work should be done or jobs should b
 
 Note that these processing stages are an ordered list. This means that if you specify, for example, that processing should proceed through the `CLEAN_DATA` phase, all previous phases (`PREPARE_SCRIPTS`, `GET_DATA`, and `PROCESS_DATA`) will be run in sequence before the `CLEAN_DATA` phase.
 
+Also note that the most common phase that should be specified here is the `CHECK_DATA` phase. Other phases would primarily be used during development and debugging of the submission process.
+
 `OutputResourceSuffix`
 
 Used to create the name of the session level resource in which the data is placed in the database. In the case of Structural Preprocessing, even though the key indicates that this is the "suffix" for the output resource, it is actually used as the full name of the output resource. In the case of pipelines that are run independently on different scans (e.g. tfMRI_REST1_LR, tfMRI_REST1_RL, tfMRI_REST2_LR, and tfMRI_REST2_LR may be processes independently through Functional Preprocessing), this value would actually be the "suffix" (e.g. preproc) added to the end of the output resource name (e.g. tfMRI_REST1_LR_preproc, tfMRI_REST1_RL_preproc, tfMRI_REST2_LR_preproc, tfMRI_REST2_RL_preproc).
@@ -124,19 +126,41 @@ The program will report as it reads the configuration file and reads the file sp
     Reading configuration from file: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/SubmitStructuralPreprocessingBatch.ini
     -----
             Submitting StructuralPreprocessing jobs for:
-                           project: PipelineTest
+                           project: testproject
+                           subject: HCA6054457
+                session classifier: V1_MR
+                        put_server: http://intradb-shadow1.nrg.mir:8080
+                clean_output_first: False
+                  processing_stage: ProcessingStage.CHECK_DATA
+                walltime_limit_hrs: 48
+                    vmem_limit_gbs: 32
+            output_resource_suffix: Structural_preproc
+                        brain_size: 150
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - XNAT_PBS_JOBS:
+/home/tbbrown/pipeline_tools/xnat_pbs_jobs
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - XNAT_PBS_JOBS_RUNNING_STATUS_DIR: /HCP/hcpdb/build_ssd/chpc/RUNNING_STATUS
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - Job started on login02.cluster at Wed Aug 23 12:29:45 CDT 2017
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - ----- Platform Information: Begin -----
+    Linux login02.cluster 2.6.32-696.3.2.el6.centos.plus.x86_64 #1 SMP Tue Jun 20 08:34:26 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - ----- Platform Information: End -----
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - project: testproject
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - subject: HCA6054457
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - classifier: V1_MR
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - running status: TRUE
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - Complete
 
-    SubmitStructuralPreprocessingBatch - INFO -                 subject: 100307
-    SubmitStructuralPreprocessingBatch - INFO -              put_server: http://db-shadow6.nrg.mir:8080
-    SubmitStructuralPreprocessingBatch - INFO -      clean_output_first: False
-    SubmitStructuralPreprocessingBatch - INFO -        processing_stage: ProcessingStage.PUT_DATA
-    SubmitStructuralPreprocessingBatch - INFO -      walltime_limit_hrs: 24
-    SubmitStructuralPreprocessingBatch - INFO -          vmem_limit_gbs: 32
-    SubmitStructuralPreprocessingBatch - INFO -  output_resource_suffix: Structural_preproc
-    SubmitStructuralPreprocessingBatch - INFO - -----
+            submitted jobs:  ('GET_DATA', ['3234681.mgt2.cluster'])
+            submitted jobs:  ('PROCESS_DATA', ['3234682.mgt2.cluster', '3234683.mgt2.cluster'])
+            submitted jobs:  ('CLEAN_DATA', ['3234684.mgt2.cluster'])
+            submitted jobs:  ('PUT_DATA', ['3234685.mgt2.cluster'])
+            submitted jobs:  ('CHECK_DATA', ['3234686.mgt2.cluster'])
+            submitted jobs:  ('Running Status', ['3234687.mgt2.cluster'])
+    -----                                                                                            
     $ 
 
-To check on the status of the submitted jobs, use the `qstat` command similar to the following: 
+The sequence of job numbers submitted is reported in the `submitted jobs:` lines of the output. Dependencies are established between the jobs so that `CHECK_DATA` depends upon `PUT_DATA` completing successfully, `PUT_DATA` depends upon `CLEAN_DATA` completing successfully, etc. The `Running Status` job depends upon the `CHECK_DATA` job ending whether successfully or not. 
+
+To view the status of the submitted jobs, use a `qstat` command similar to the following: 
 
     $ qstat -u $USER
 
@@ -144,25 +168,49 @@ To check on the status of the submitted jobs, use the `qstat` command similar to
                                                                                       Req'd    Req'd       Elap
     Job ID                  Username    Queue    Jobname          SessID  NDS   TSK   Memory   Time    S   Time
     ----------------------- ----------- -------- ---------------- ------ ----- ------ ------ --------- - ---------
-    2983285.mgt2.cluster    tbbrown     HCPput   100307.Structura    --      1      1    4gb  04:00:00 Q       --
-    2983286.mgt2.cluster    tbbrown     pe1_24H  100307.Structura    --      1      1   32gb  24:00:00 H       --
-    2983287.mgt2.cluster    tbbrown     pe1_4H   100307.Structura    --      1      1    4gb  04:00:00 H       --
-    2983288.mgt2.cluster    tbbrown     HCPput   100307.Structura    --      1      1   12gb  04:00:00 H       --                       
+    3234682.mgt2.cluster    tbbrown     pe1_168H HCA6054457.Struc  14719     1      1   32gb  48:00:00 R  00:30:39
+    3234683.mgt2.cluster    tbbrown     pe1_4H   HCA6054457.Struc    --      1      1    4gb  04:00:00 H       --
+    3234684.mgt2.cluster    tbbrown     pe1_4H   HCA6054457.Struc    --      1      1    4gb  04:00:00 H       --
+    3234685.mgt2.cluster    tbbrown     HCPput   HCA6054457.Struc    --      1      1   12gb  04:00:00 H       --
+    3234686.mgt2.cluster    tbbrown     pe1_4H   HCA6054457.Struc    --      1      1    4gb  04:00:00 H       --
+    3234687.mgt2.cluster    tbbrown     pe1_4H   HCA6054457.Struc    --      1      1    4gb  04:00:00 H       --
     $ 
 
-The first job in the list above (with job ID `2983285.mgt2.cluster` or abbreviated as just `2983285`) is the "get data" job. The second job in the list (`2983286`) is the job the does actual processing, the "processing" job. The third job in the list (`2983287`) is the "clean data" job. Finally, the fourth job in the list (`2983288`) is the "put data" job.
+The first job in the list above (with job ID `3234682.mgt2.cluster` or abbreviated as just `3234682`) is the job that does the actual processing (the `PROCESS_DATA` job). The job that gets the data (the `GET_DATA` job) is relatively quick and has already completed. The second job in the list (`3234683`) is a second job in the actual processing which generates the FreeSurfer assessor. The third job in the list (`3234684`) is the the `CLEAN_DATA` job. The fourth job in the list (`3234685`) is the `PUT_DATA` job. (Notice that it is assigned to the HCPput queue.) The fifth job in the list (`3234686`) is the `CHECK_DATA` job. Finally, the sixth job in the list (`3234687`) is the `Running Status` job. 
 
-Common status values (shown under the `S` heading) are:
+Common job status values (shown under the `S` heading) are:
 
 * Q - queued. The job is ready to run and in the queue waiting the run. The job scheduler has not yet assigned resources to the job (processing node, memory, etc.) and started it running.
 * R - running. The job has been assigned resources and is currently running.
 * C - complete or completing. The job has finished but has not yet been removed from `qstat`s records.
-* H - held. The job is in the queue, but cannot run because a condition has been placed upon it that it must wait for in order to be allowed to be run. Typically, this condition is that it must wait for another job to successfully complete. 
-
-In the example shown above, the "get data" job is ready to run, but not yet running; the "processing" job is held because it is waiting for the "get data" job to successfully complete; the "clean data" job is held because it is waiting for the "processing" job to successfully complete; and the "put data" job is held because it is waiting for the "clean data" job to successfully complete.
+* H - held. The job is in the queue, but cannot run because a condition has been placed upon it that it must wait for in order to be allowed to be run. Typically, this condition is that it must wait for another job to complete. 
 
 You can get more information about a particular job by using the Job ID in a `qstat -f <job-id>` command like:
 
-    $ qstat -f 2983286
+    $ qstat -f 3234682 
+
+# Checking the current status of jobs use the *CheckStructuralPreprocessingCompletionBatch* application
+
+The *CheckStructuralPreprocessingCompletionBatch* application checks the status of structural preprocessing for subjects listed in the `${XNAT_PBS_JOBS_CONTROL}/CheckStructuralPreprocessingCompletionBatch.subjects` file. Using this application looks something like:
+
+    $ cd $XNAT_PBS_JOBS
+    $ cd StructuralPreprocessing
+    $ ./CheckStructuralPreprocessingCompletionBatch.sh
+    Retrieving subject list from: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/CheckStructuralPreprocessingCompletionBatch.subjects
+    Project Subject ID      Classifier      Prereqs Met     Resource        Exists  Complete        Queued/Running
+    testproject     HCA6018857      MR      True    Structural_preproc      True    True    False
+    testproject     HCA6018857      V1_MR   True    Structural_preproc      True    True    True
+    testproject     HCA6054457      V1_MR   True    Structural_preproc      True    True    True
+    testproject     HCA6072156      V1_MR   True    Structural_preproc      True    True    False
+    $ 
+
+In addition to writing this status output to the screen/terminal, a file named `StructuralPreprocessing.status` is also generated. Both the header line and the lines that show the status for each subject/session are tab separated value (TSV) lines. They are intended to be easily copied and pasted into a spreadsheet (e.g. Excel or Google Sheets) in order to share this status information with others. (Open the `StructuralPreprocessing.status` file in a text editor like `gedit`, select the entire file, copy the selection, and then paste it into a spreadsheet.)
+
+Notice that the *CheckStructuralPreprocessingPrereqsBatch* application can be used to simply check whether prerequisites are met for a list of subjects/sessions for running Structural Preprocessing. This information is also included in the output from the *CheckStructuralPreprocessingCompletionBatch* application. So you may never need to run the *CheckStructuralPreprocessingPrereqsBatch* application.
+
+# Using the *StructuralPreprocessingControl* application to both check status and submit new processing jobs
+
+The 
+
 
 
