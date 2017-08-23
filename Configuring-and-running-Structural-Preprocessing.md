@@ -230,3 +230,36 @@ environment variable. The file you are most likely to want to open is the `Struc
 information for all subjects/sessions listed in the file. It will look similar to:
 
 ![StructuralPreprocessingControl - Figure 2](https://raw.githubusercontent.com/wiki/Washington-University/xnat_pbs_jobs/StructuralPreprocessingControl.2.png)
+
+Notice that the columns of information are essentially the same as the columns of information that are provided in the output from the *CheckStructuralPreprocessingCompletionBatch* application.
+
+You can export this information to a "status" file by selecting the `Export` button at the bottom of the display. You will be prompted to select/specify a file in which to store the
+exported status information. This file will be in the same form as is produced by the *CheckStructuralPreprocessingCompletionBatch* application.
+
+Since the status of Structural Preprocessing may change while this GUI application is running, you can select the `Refresh` button to completely refresh the status information for all
+listed subject sessions.
+
+The `Launch` operation will submit processing jobs to perform Structural Preprocessing for each of the currently selected rows of the status table. (If you have not selected any rows of the table,
+you will be presented with a pop-up dialog telling you that you need to select some rows before you can launch jobs for them.)
+
+The table works as you might expect in that you can select individual rows by clicking on them, select sequences of rows by clicking on one row and then shift clicking on another row to select
+all the rows from the first row you selected to the second row that you shift clicked on. You can also Ctrl click to toggle a row between selected and unselected while not changing the
+selected state of any of the other rows.  Using these common row selection techniques you can select a set of rows for which you want to submit Structural Preprocessing jobs. After selecting
+the rows, simply press the `Launch` button.
+
+The application is not completely GUI in nature. When you select the `Launch` button, the same textual output you would see when using the *SubmitStructuralPreprocessingBatch* application
+will be shown in the terminal window from which you launched the GUI. The launching process can take quite a while even when only a few subject sessions are selected. So it is worth
+monitoring the output of the process in the terminal window.
+
+Unlike the *SubmitStructuralPreprocessingBatch* application, the list of subject sessions for which to submit jobs will not come from a `.subjects` file. Instead it will be based upon
+which subject sessions you've selected in the table in the GUI. The rest of the control of the submission process (resource limits, debugging information, processing stage, etc.)
+will still be controlled by the same control files as are used for teh *SubmitStructuralPreprocessingBatch* application.
+
+After submitting processing jobs, the table will be refreshed with the current status for the listed subject sessions.
+
+(Note that a value of True in the Queued/Running column, does not mean that jobs are actually running on the CHPC cluster. The jobs could be queued to run, but not yet actually running on a
+cluster node.)
+
+Lastly, since it seems likely that it will be common to want to submit processing jobs for all subject sessions that have met the prerequisites (i.e. are Runnable), have not completed
+processing, and are not currently queued or running, there is a button on the interface (`Select Runnable, Incomplete, and Not Running`) which selects all the rows in the table
+that meet those three criteria. Once they are selected this way, you can submit jobs for them by pressing the `Launch` button.
