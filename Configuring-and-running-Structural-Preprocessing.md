@@ -90,11 +90,13 @@ Indicates the stage of processing for which work should be done or jobs should b
 
 * `CHECK_DATA` - Run the post-processing script that validates the structural preprocessing output. This "check data" script also adds to the output resource a file indicating whether the structural preprocessing has been validated as successfully complete and a file documenting what checks were done to determine if the structural preprocessing was successfully completed.
 
+Note that these processing stages are an ordered list. This means that if you specify, for example, that processing should proceed through the `CLEAN_DATA` phase, all previous phases (`PREPARE_SCRIPTS`, `GET_DATA`, and `PROCESS_DATA`) will be run in sequence before the `CLEAN_DATA` phase.
+
 `OutputResourceSuffix`
 
 Used to create the name of the session level resource in which the data is placed in the database. In the case of Structural Preprocessing, even though the key indicates that this is the "suffix" for the output resource, it is actually used as the full name of the output resource. In the case of pipelines that are run independently on different scans (e.g. tfMRI_REST1_LR, tfMRI_REST1_RL, tfMRI_REST2_LR, and tfMRI_REST2_LR may be processes independently through Functional Preprocessing), this value would actually be the "suffix" (e.g. preproc) added to the end of the output resource name (e.g. tfMRI_REST1_LR_preproc, tfMRI_REST1_RL_preproc, tfMRI_REST2_LR_preproc, tfMRI_REST2_RL_preproc).
 
-Notice that each of these key values belongs in a *section* of the the INI file. (See the section discussion in the Wikipedia artical [here](https://en.wikipedia.org/wiki/INI_file). In the case of this INI file, the sections correspond to subject IDs. Anything specified in the `\[DEFAULT\]` section applies across subject IDs. But if, for example, a particular subject (say subject 100307) requires a higher walltime limit for this processing, that can be specified in a separate section of the INI file that looks something like:
+Notice that each of these key values belongs in a *section* of the the INI file. (See the section discussion in the Wikipedia artical [here](https://en.wikipedia.org/wiki/INI_file). In the case of this INI file, the sections correspond to subject IDs. Anything specified in the `[DEFAULT]` section applies across subject IDs. But if, for example, a particular subject (say subject 100307) requires a higher walltime limit for this processing, that can be specified in a separate section of the INI file that looks something like:
 
     [100307]
     WalltimeLimitHours = 900
