@@ -111,12 +111,12 @@ following commands:
 
 Next, you need to set the environment variables that are used by these tools.
 
-There are a number of text editors installed on the CHPC systems for you to use:
-emacs, nano, vi/vim, and gedit. If you are not familiar with any of these and
-don't know which one to use, just use gedit for now. It has a fairly standard,
-menu-based GUI interface.
+There are a number of text editors installed on the CHPC systems for you to use.
+Among them are `emacs`, `nano`, `vi/vim`, and `gedit`. If you are not familiar 
+with any of these and don't know which one to use, just use `gedit` for now. It 
+has a fairly standard, menu-based GUI interface.
 
-Open gedit with the following commands:
+Open `gedit` with the following commands:
 
     $ cd
     $ gedit .bash_profile
@@ -145,6 +145,9 @@ Add the following environment variable setting lines to the end of the
     # Location where data is placed outside of XNAT DB for pipeline processing
     # a.k.a. "the build space"
     export XNAT_PBS_JOBS_BUILD_DIR=/HCP/hcpdb/build_ssd/chpc/BUILD
+
+    # Location where running status files are kept
+    export XNAT_PBS_JOBS_RUNNING_STATUS_DIR=/HCP/hcpdb/build_ssd/chpc/BUILD
     
     # Location of the XNAT archive with which these jobs will be interacting
     export XNAT_PBS_JOBS_ARCHIVE_ROOT=/HCP/hcpdb/archive
@@ -155,10 +158,11 @@ Add the following environment variable setting lines to the end of the
     # Some utilities for working with XNAT from the command line
     export XNAT_UTILS_HOME=/export/HCP/xnat_utilities
 
-    # Location of older XNAT Pipeline Engine
+    # Location of XNAT Pipeline Engine
     export XNAT_PBS_JOBS_PIPELINE_ENGINE=/export/HCP/pipeline
 
     # XNAT Server to use
+    #export XNAT_PBS_JOBS_XNAT_SERVER=db.humanconnectome.org
     export XNAT_PBS_JOBS_XNAT_SERVER=intradb.humanconnectome.org
 
     # Location of Perl libraries needed for creating FreeSurfer Assessor
@@ -174,14 +178,14 @@ environment variable settings to take effect.
 
 ## Step 4. Install a repository of example control files for job submitting
 
-The tools in this repository make use of control files. You will be editing these
-control files to determine some aspects of how jobs are submitted.
+The tools in this repository make use of so-called "control files". You will be 
+editing these control files to determine some aspects of how jobs are submitted.
 
 For example,
 * The resource limits for certain jobs are specified in *initialization* files. 
 * The amount and kind of output produced on screen as jobs are submitted is
-  controlled by settings in *configuration* files.
-* The sessions and subjects processed are specified in *input data* files
+  controlled by settings in logging *configuration* files.
+* The sessions and subjects processed are specified in *subject* files
 
 Examples of these control files are in a separate repository.
 
@@ -203,7 +207,7 @@ Next, you need to set the environment variable that is used to specify where the
 control files are located.
 
 As before, open the `${HOME}/.bash_profile` file in a text editor and add the following
-line to the end of the file.
+lines to the end of the file.
 
     # ============================================================
     # Environment variables for xnat_pbs_jobs_control
@@ -265,13 +269,19 @@ similar to:
 
     (python3)[<youraccount>@login01 ~]$
 
-You will need to issue this `source activate python3` command each time you log in and are about to submit jobs for running HCP Pipelines. It is *not* a good idea however to add this line to one of your `bash` initialization files (e.g. `.bashrc` or `.bash_profile`) because some of the code you will be submitting to run on CHPC nodes using your account requires a different version of Python (v2.7.x).
+It is *not* a good idea to add this line to one of your `bash` initialization files (e.g. `.bashrc` or `.bash_profile`) because some of the code you will be submitting to run on CHPC nodes using your account requires a different version of Python (v2.7.x).
 
 ### Step 5d. Install prerequisite Python 3 packages
 
-You will also need to install the `requests` package within this activated environment. To do so, make sure your `python3` environment is activated and enter the following command:
+You will need to install the `requests` package within this activated environment. To do so, make sure your `python3` environment is activated and enter the following command:
 
     $ conda install requests
+
+Enter `y` when prompted whether to proceed.
+
+You will need to install the `pyqt` package within this activated environment. To do so, make sure your `python3` environment is activated and enter the following command:
+
+    $ conda install pyqt
 
 Enter `y` when prompted whether to proceed.
 
