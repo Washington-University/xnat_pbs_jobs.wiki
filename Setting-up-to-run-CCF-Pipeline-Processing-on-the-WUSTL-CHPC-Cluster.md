@@ -307,20 +307,19 @@ Put a single line of text similar to the following in your `pipeline_tools_lib.p
 
 Save the file.
 
-You should now be able to proceed to submitting jobs to run the HCP Pipelines.
-
-See [Configuring and running Structural Preprocessing](https://github.com/Washington-University/xnat_pbs_jobs/wiki/Configuring-and-running-Structural-Preprocessing) to get started.
-
 ## Step 6. Create the joblogs directory
 
 This directory is referenced in the `XNAT_PBS_JOBS_LOG_DIR` environment variable set above.
 Files will *not* be automatically deleted from this directory. So from time-to-time, you'll want to
-clean it up and clear out log files (primarily log files from PUT jobs go here because the other
-log files mostly go in the build directory (`XNAT_PBS_JOBS_BUILD_DIR`) so that they end up
-being put into database resources as records of what processing happened.
+clean it up and clear out log files. Primarily log files from PUT jobs go here because the other
+log files mostly go in the build directory (`XNAT_PBS_JOBS_BUILD_DIR`) and then end up being put 
+into database resources as records of what processing happened.
 
 Take the following steps:
 
     $ cd
     $ mkdir joblogs
 
+You should now be able to proceed to submitting jobs to run the HCP Pipelines.
+
+See [Configuring and running Structural Preprocessing](https://github.com/Washington-University/xnat_pbs_jobs/wiki/Configuring-and-running-Structural-Preprocessing) to get started.
