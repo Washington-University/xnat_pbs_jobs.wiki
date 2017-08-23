@@ -213,5 +213,5 @@ Notice that the *CheckStructuralPreprocessingPrereqsBatch* application can be us
 The *StructuralPreprocessingControl* application is a small GUI application that 
 
 
-
+![StructuralPreprocessingControl - Figure 1](https://raw.githubusercontent.com/wiki/Washington-University/xnat_pbs_jobs/StructuralPreprocessingControl.1.png)
 
