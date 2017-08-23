@@ -28,7 +28,7 @@ account to be created. You will probably have to get approval from Dan Marcus
 
 ### Step 2a. Pick an SSH Client to use
 
-If your desktop system is Linux system or a Mac OSX system, you should be able
+If your desktop system is a Linux system or a Mac OSX system, you should be able
 to start up a terminal window and issue the following commands to login to the
 CHPC. If your desktop system is a Windows system, you will need to use a
 terminal emulator/SSH client program like [MobaXterm](https://mobaxterm.mobatek.net),
