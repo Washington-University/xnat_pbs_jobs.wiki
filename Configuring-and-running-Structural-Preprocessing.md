@@ -243,8 +243,8 @@ listed subject sessions.
 The `Launch` operation will submit processing jobs to perform Structural Preprocessing for each of the currently selected rows of the status table. (If you have not selected any rows of the table,
 you will be presented with a pop-up dialog telling you that you need to select some rows before you can launch jobs for them.)
 
-The table works as you might expect in that you can select individual rows by clicking on them, select sequences of rows by clicking on one row and then shift clicking on another row to select
-all the rows from the first row you selected to the second row that you shift clicked on. You can also Ctrl click to toggle a row between selected and unselected while not changing the
+The table works as you might expect in that you can select individual rows by clicking on them, select sequences of rows by clicking on one row and dragging down or up to another row to select
+all the rows from the first row you selected to the second row that you dragged to. You can also Ctrl click to toggle a row between selected and unselected while not changing the
 selected state of any of the other rows.  Using these common row selection techniques you can select a set of rows for which you want to submit Structural Preprocessing jobs. After selecting
 the rows, simply press the `Launch` button.
 
@@ -254,12 +254,15 @@ monitoring the output of the process in the terminal window.
 
 Unlike the *SubmitStructuralPreprocessingBatch* application, the list of subject sessions for which to submit jobs will not come from a `.subjects` file. Instead it will be based upon
 which subject sessions you've selected in the table in the GUI. The rest of the control of the submission process (resource limits, debugging information, processing stage, etc.)
-will still be controlled by the same control files as are used for teh *SubmitStructuralPreprocessingBatch* application.
+will still be controlled by the same control files as are used for the *SubmitStructuralPreprocessingBatch* application.
+
+When you select the `Launch` button with a set of rows selected, before submitting jobs for your selected
+sessions, a popup dialog will ask you for your Username and Password. These are your Username and Password for the XNAT instance (e.g. ConnectomeDB or IntraDB) from which data is to be retrieved before running Structural Preprocessing and to which results are to be posted after running Structural Preprocessing.
 
 After submitting processing jobs, the table will be refreshed with the current status for the listed subject sessions.
 
-(Note that a value of True in the Queued/Running column, does not mean that jobs are actually running on the CHPC cluster. The jobs could be queued to run, but not yet actually running on a
-cluster node.)
+*Note that a value of True in the Queued/Running column, does not mean that jobs are actually running on the CHPC cluster. The jobs could be queued to run, but not yet actually running on a
+cluster node.*
 
 Lastly, since it seems likely that it will be common to want to submit processing jobs for all subject sessions that have met the prerequisites (i.e. are Runnable), have not completed
 processing, and are not currently queued or running, there is a button on the interface (`Select Runnable, Incomplete, and Not Running`) which selects all the rows in the table
