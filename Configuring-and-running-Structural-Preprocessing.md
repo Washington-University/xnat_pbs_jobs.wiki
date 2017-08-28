@@ -199,14 +199,16 @@ Using this application looks something like:
     $ cd StructuralPreprocessing
     $ ./CheckStructuralPreprocessingCompletionBatch.sh
     Retrieving subject list from: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/CheckStructuralPreprocessingCompletionBatch.subjects
-    Project Subject ID      Classifier      Prereqs Met     Resource        Exists  Complete        Queued/Running
-    testproject     HCA6018857      MR      True    Structural_preproc      True    True    False
-    testproject     HCA6018857      V1_MR   True    Structural_preproc      True    True    True
-    testproject     HCA6054457      V1_MR   True    Structural_preproc      True    True    True
-    testproject     HCA6072156      V1_MR   True    Structural_preproc      True    True    False
+    Project Subject ID      Classifier      Prereqs Met     Resource        Exists  Resource Date   Complete        Queued/Running
+    testproject     HCA6018857      MR      True    ---     False   N/A     False   False
+    testproject     HCA6018857      V1_MR   True    Structural_preproc      True    2017-08-26 07:50:29     True    False
+    testproject     HCA6054457      V1_MR   True    Structural_preproc      True    2017-08-28 15:45:44     False   False
+    testproject     HCA6072156      V1_MR   True    Structural_preproc      True    2017-08-26 10:25:41     True    False
     $ 
 
-In addition to writing this status output to the screen/terminal, a file named `StructuralPreprocessing.status` is also generated. Both the header line and the lines that show the status for each subject/session are tab separated value (TSV) lines. They are intended to be easily copied and pasted into a spreadsheet (e.g. Excel or Google Sheets) in order to share this status information with others. (Open the `StructuralPreprocessing.status` file in a text editor like `gedit`, select the entire file, copy the selection, and then paste it into a spreadsheet.)
+In addition to writing this status output to the screen/terminal, a file named `StructuralPreprocessing.status` is also generated.
+Both the header line and the lines that show the status for each subject/session are tab separated value (TSV) lines.
+They are intended to be easily copied and pasted into a spreadsheet (e.g. Excel or Google Sheets) in order to share this status information with others. (Open the `StructuralPreprocessing.status` file in a text editor like `gedit`, select the entire file, copy the selection, and then paste it into a spreadsheet.)
 
 Notice that the *CheckStructuralPreprocessingPrereqsBatch* application can be used to simply check whether prerequisites are met for a list of subjects/sessions for running Structural Preprocessing. This information is also included in the output from the *CheckStructuralPreprocessingCompletionBatch* application. So you may never need to run the *CheckStructuralPreprocessingPrereqsBatch* application.
 
