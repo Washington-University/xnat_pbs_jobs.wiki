@@ -114,13 +114,13 @@ To submit processing jobs for Structural Preprocessing first edit your `${XNAT_P
 
     $ cd ${XNAT_PBS_JOBS}
     $ cd StructuralPreprocessing
-    $ ./SubmitStructuralPreprocessingBatch.sh
+    $ ./SubmitStructuralPreprocessingBatch
 
 When prompted, enter your _database_ username and password (e.g. your ConnectomeDB username and password or your IntraDB username and password.)
 
 The program will report as it reads the configuration file and reads the file specifying the subjects for which to submit jobs. Then it will report information about each subject for which it submits jobs. Submitting the jobs for one subject will look something like:
 
-    $ ./SubmitStructuralPreprocessingBatch.sh
+    $ ./SubmitStructuralPreprocessingBatch
     DB Username: tbbrown
     DB Password: 
     Retrieving subject list from: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/SubjectStructuralPreprocessingBatch.subjects
@@ -137,18 +137,18 @@ The program will report as it reads the configuration file and reads the file sp
                     vmem_limit_gbs: 32
             output_resource_suffix: Structural_preproc
                         brain_size: 150
-    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - XNAT_PBS_JOBS:
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS - XNAT_PBS_JOBS:
 /home/tbbrown/pipeline_tools/xnat_pbs_jobs
-    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - XNAT_PBS_JOBS_RUNNING_STATUS_DIR: /HCP/hcpdb/build_ssd/chpc/RUNNING_STATUS
-    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - Job started on login02.cluster at Wed Aug 23 12:29:45 CDT 2017
-    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - ----- Platform Information: Begin -----
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS - XNAT_PBS_JOBS_RUNNING_STATUS_DIR: /HCP/hcpdb/build_ssd/chpc/RUNNING_STATUS
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS - Job started on login02.cluster at Wed Aug 23 12:29:45 CDT 2017
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS - ----- Platform Information: Begin -----
     Linux login02.cluster 2.6.32-696.3.2.el6.centos.plus.x86_64 #1 SMP Tue Jun 20 08:34:26 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
-    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - ----- Platform Information: End -----
-    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - project: testproject
-    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - subject: HCA6054457
-    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - classifier: V1_MR
-    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - running status: TRUE
-    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS.sh - Complete
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS - ----- Platform Information: End -----
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS - project: testproject
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS - subject: HCA6054457
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS - classifier: V1_MR
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS - running status: TRUE
+    Wed Aug 23 12:29:45 CDT 2017 - StructuralPreprocessing.MARK_RUNNING_STATUS - Complete
 
             submitted jobs:  ('GET_DATA', ['3234681.mgt2.cluster'])
             submitted jobs:  ('PROCESS_DATA', ['3234682.mgt2.cluster', '3234683.mgt2.cluster'])
@@ -197,7 +197,7 @@ Using this application looks something like:
 
     $ cd $XNAT_PBS_JOBS
     $ cd StructuralPreprocessing
-    $ ./CheckStructuralPreprocessingCompletionBatch.sh
+    $ ./CheckStructuralPreprocessingCompletionBatch
     Retrieving subject list from: /home/tbbrown/pipeline_tools/xnat_pbs_jobs_control/CheckStructuralPreprocessingCompletionBatch.subjects
     Project Subject ID      Classifier      Prereqs Met     Resource        Exists  Resource Date   Complete        Queued/Running
     testproject     HCA6018857      MR      True    ---     False   N/A     False   False
@@ -222,7 +222,7 @@ Start the the *SubmitStructuralPreprocessingBatch* application as follows:
 
     $ cd $XNAT_PBS_JOBS
 	$ cd StructuralPreprocessing
-	$ ./StructuralPreprocessingControl.sh
+	$ ./StructuralPreprocessingControl
 
 The initial GUI will look similar to:
 
